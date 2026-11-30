@@ -1,0 +1,60 @@
+{
+    "path_diagnostics": [
+        {
+            "path_id": "P1",
+            "path": [
+                "HYPOVOLEMIA",
+                "STROKEVOLUME",
+                "CO",
+                "BP"
+            ],
+            "path_assessment": "uncertain",
+            "parameter_assessments": [],
+            "path_summary": "The activated parameters on this hemodynamic path are largely directionally consistent with the physiology of hypovolemia causing reduced stroke volume, reduced cardiac output, and lower blood pressure. Although several entries recur in failures, they also appear often in successes, so the available evidence does not clearly isolate a faulty CPT on this path."
+        },
+        {
+            "path_id": "P2",
+            "path": [
+                "HYPOVOLEMIA",
+                "LVEDVOLUME",
+                "CVP"
+            ],
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "CVP",
+                    "column": 2,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.14,
+                    "failure_weight": 45,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This column corresponds to LVEDVOLUME=HIGH, where CVP should usually be elevated rather than normal; repeated activation only in failures makes this parameter a plausible contributor rather than a mere reflection of upstream behavior."
+                },
+                {
+                    "cpt": "CVP",
+                    "column": 2,
+                    "state": "LOW",
+                    "argmax_probability": 0.01,
+                    "failure_weight": 6,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "Under LVEDVOLUME=HIGH, LOW CVP is semantically discordant, but the probability is very small and the activation count is modest. Its failure-only association makes it worth flagging, though the evidence is weaker than for the NORMAL entry in the same column."
+                }
+            ],
+            "path_summary": "The main concern on this path is the CVP CPT under LVEDVOLUME=HIGH, where failure-only activations suggest the mapping from elevated filling volume to observed venous pressure may be contributing to incorrect predictions."
+        },
+        {
+            "path_id": "P3",
+            "path": [
+                "HYPOVOLEMIA",
+                "LVEDVOLUME",
+                "PCWP"
+            ],
+            "path_assessment": "uncertain",
+            "parameter_assessments": [],
+            "path_summary": "The activated PCWP and LVEDVOLUME parameters are broadly compatible with the expected relation between ventricular filling volume and wedge pressure. Their substantial presence in both failures and successes weakens the case that this path contains a clearly problematic CPT entry."
+        }
+    ],
+    "overall_summary": "Among the examined paths, the clearest localized concern is on the HYPOVOLEMIA\u2192LVEDVOLUME\u2192CVP path, specifically within the CVP CPT for the LVEDVOLUME=HIGH parent configuration. The other two paths remain uncertain because their activated parameters are mostly semantically consistent and not disproportionately failure-specific."
+}

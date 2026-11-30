@@ -10,7 +10,7 @@ variable PCWP {
   type discrete [ 3 ] { LOW, NORMAL, HIGH };
 }
 variable HYPOVOLEMIA {
-  type discrete [ 2 ] { Hypovolemia, No_Hypovolemia };
+  type discrete [ 2 ] { TRUE, FALSE };
 }
 variable LVEDVOLUME {
   type discrete [ 3 ] { LOW, NORMAL, HIGH };
@@ -129,19 +129,19 @@ probability ( HYPOVOLEMIA ) {
   table 0.2, 0.8;
 }
 probability ( LVEDVOLUME | HYPOVOLEMIA, LVFAILURE ) {
-  (Hypovolemia, TRUE) 0.95, 0.04, 0.01;
-  (No_Hypovolemia, TRUE) 0.98, 0.01, 0.01;
-  (Hypovolemia, FALSE) 0.01, 0.09, 0.90;
-  (No_Hypovolemia, FALSE) 0.05, 0.90, 0.05;
+  (TRUE, TRUE) 0.95, 0.04, 0.01;
+  (FALSE, TRUE) 0.98, 0.01, 0.01;
+  (TRUE, FALSE) 0.01, 0.09, 0.90;
+  (FALSE, FALSE) 0.05, 0.90, 0.05;
 }
 probability ( LVFAILURE ) {
   table 0.05, 0.95;
 }
 probability ( STROKEVOLUME | HYPOVOLEMIA, LVFAILURE ) {
-  (Hypovolemia, TRUE) 0.98, 0.01, 0.01;
-  (No_Hypovolemia, TRUE) 0.95, 0.04, 0.01;
-  (Hypovolemia, FALSE) 0.50, 0.49, 0.01;
-  (No_Hypovolemia, FALSE) 0.05, 0.90, 0.05;
+  (TRUE, TRUE) 0.98, 0.01, 0.01;
+  (FALSE, TRUE) 0.95, 0.04, 0.01;
+  (TRUE, FALSE) 0.50, 0.49, 0.01;
+  (FALSE, FALSE) 0.05, 0.90, 0.05;
 }
 probability ( ERRLOWOUTPUT ) {
   table 0.05, 0.95;

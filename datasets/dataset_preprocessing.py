@@ -15,7 +15,7 @@ TRAIN_CSV = DATASET_DIR / "combined_train_scenarios.csv"
 TEST_CSV = DATASET_DIR / "combined_test_scenarios.csv"
 
 # ============================================================
-# Select multiple ALARM CSV files
+# Select multiple benchmark CSV files
 # ============================================================
 
 CSV_DIR = DATASET_DIR / "csv"
@@ -29,12 +29,18 @@ CSV_FILES = sorted(CSV_DIR.glob(f"{BENCHMARK}.*.csv"))
 dfs = []
 
 for csv_file in CSV_FILES:
-    df_i = pd.read_csv(csv_file, dtype=str)
+    df_i = pd.read_csv(csv_file, dtype=str, keep_default_na=False)
     dfs.append(df_i)
 
 df = pd.concat(dfs, ignore_index=True)
 
-# Preserve raw rows for independent T2–T5 preprocessing.
+# Apply configured state mappings before generating any scenarios.
+for node_name, mapping in STATE_MAPPING.items():
+    if node_name not in df.columns:
+        raise ValueError(f"Mapped node {node_name!r} not found in raw CSVs")
+    df[node_name] = df[node_name].replace(mapping)
+
+# Preserve mapped rows for independent secondary-target preprocessing.
 all_samples = df.copy()
 
 print(f"Number of CSVs: {len(CSV_FILES)}")
@@ -51,7 +57,7 @@ df = df[columns_to_keep]
 
 
 # ============================================================
-# Preserve original BIF state labels (TRUE/FALSE) as strings
+# Preserve configured target state labels as strings
 # ============================================================
 
 df[TARGET_NODE] = df[TARGET_NODE].astype(str)
@@ -119,12 +125,6 @@ print(df["Ground Truth"].value_counts())
 # 80/20 stratified split
 stratify_labels = df["Ground Truth"]
 
-if BENCHMARK == "alarm" and TARGET_NODE == "HYPOVOLEMIA":
-    stratify_labels = stratify_labels.map({
-        "TRUE": "Hypovolemia",
-        "FALSE": "No_Hypovolemia"
-    })
-
 train_df, test_df = train_test_split(
     df,
     test_size=0.20,
@@ -183,13 +183,13 @@ def keep_success_cases(csv_file):
         csv_file
     )
 
-    df = pd.read_csv(csv_file, dtype={"Ground Truth": str})
+    df = pd.read_csv(csv_file, dtype=str, keep_default_na=False)
 
     # Get successful scenario IDs
-    success_ids = successes["Scenario"]
+    success_ids = successes["Scenario"].astype(str)
 
     # Keep only successful scenarios
-    df = df[df["Scenario #"].isin(success_ids)].copy()
+    df = df[df["Scenario #"].astype(str).isin(success_ids)].copy()
 
     # Reset and renumber
     df = df.reset_index(drop=True)

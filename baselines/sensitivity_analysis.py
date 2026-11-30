@@ -15,10 +15,10 @@ from itertools import product
 import copy
 
 DATA_DIR = Path('datasets') / BENCHMARK
-BN_FILE = DATA_DIR / 'flawed_BN_0.json'
-SCENARIOS_FILE = DATA_DIR / 'combined_train_scenarios.csv'
+BN_FILE = Path(FLAWED_BN_FILE)
+SCENARIOS_FILE = Path(TRAIN_CSV)
 OUTPUT_FILE = SENSITIVITY_BN_FILE
-QUERY_STATE = 'TRUE'
+QUERY_STATE = STATE_MAPPING.get(TARGET_NODE, {}).get("TRUE", "TRUE")
 NUM_SUBSETS = 4
 SENSITIVITY_FRACTION = 0.25  # Sample from each learning subset; retain all cases for learning.
 SPLIT_SEED = 42

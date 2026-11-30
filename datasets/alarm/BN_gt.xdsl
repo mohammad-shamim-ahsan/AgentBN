@@ -2,8 +2,8 @@
 <smile version="1.0" id="alarm" numsamples="10000" discsamples="10000">
 	<nodes>
 		<cpt id="HYPOVOLEMIA">
-			<state id="Hypovolemia" />
-			<state id="No_Hypovolemia" />
+			<state id="TRUE" />
+			<state id="FALSE" />
 			<probabilities>0.2 0.8</probabilities>
 		</cpt>
 		<cpt id="LVFAILURE">

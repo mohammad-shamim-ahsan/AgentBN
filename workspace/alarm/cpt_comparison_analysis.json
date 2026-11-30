@@ -1,9 +1,9 @@
 {
-  "bn_number": 4,
+  "bn_number": null,
   "agent_changed_cpt_count": 2,
   "agent_changed_cpts": [
-    "CVP",
-    "LVEDVOLUME"
+    "BP",
+    "CVP"
   ],
   "agent_change_report": {
     "verdict": "poor",
@@ -15,8 +15,8 @@
     ],
     "agent_changed_count": 2,
     "agent_changed_cpts": [
-      "CVP",
-      "LVEDVOLUME"
+      "BP",
+      "CVP"
     ],
     "matched_expected_count": 0,
     "matched_expected_cpts": [],
@@ -27,15 +27,14 @@
     ],
     "unexpected_changed_count": 2,
     "unexpected_changed_cpts": [
-      "CVP",
-      "LVEDVOLUME"
+      "BP",
+      "CVP"
     ],
     "unflawed_cpt_count": 35,
     "untouched_unflawed_count": 33,
     "untouched_unflawed_cpts": [
       "ANAPHYLAXIS",
       "ARTCO2",
-      "BP",
       "CATECHOL",
       "CO",
       "DISCONNECT",
@@ -52,6 +51,7 @@
       "INSUFFANESTH",
       "INTUBATION",
       "KINKEDTUBE",
+      "LVEDVOLUME",
       "LVFAILURE",
       "MINVOL",
       "MINVOLSET",

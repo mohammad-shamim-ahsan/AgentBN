@@ -1,0 +1,52 @@
+{
+    "reported_risk_level": "high_medium",
+    "dangerous_cpts": [
+        {
+            "cpt": "CVP",
+            "risk_level": "high",
+            "number_of_failure_scenarios": 45,
+            "main_problem": "The strongest localized evidence is in the CVP CPT for LVEDVOLUME=HIGH, where CVP=NORMAL is activated only in failures and is physiologically less plausible than elevated CVP under high filling volume. This suggests the column is too diffuse away from CVP=HIGH and is a credible direct contributor to misclassification.",
+            "suspicious_parameters": [
+                {
+                    "rank": 1,
+                    "parameter": "Column 2 \u2192 NORMAL",
+                    "failure_weight": 45,
+                    "success_weight": 0,
+                    "failure_to_success_ratio": 45.0,
+                    "argmax_probability": 0.14,
+                    "recommended_adjustment": "decrease",
+                    "justification": "With LVEDVOLUME=HIGH, assigning 0.14 to CVP=NORMAL appears too generous given the expected tendency toward elevated venous pressure. Its failure-only activation strongly supports reducing this entry."
+                },
+                {
+                    "rank": 2,
+                    "parameter": "Column 2 \u2192 LOW",
+                    "failure_weight": 6,
+                    "success_weight": 0,
+                    "failure_to_success_ratio": 6.0,
+                    "argmax_probability": 0.01,
+                    "recommended_adjustment": "slightly_decrease",
+                    "justification": "LOW CVP under LVEDVOLUME=HIGH is also discordant, but the probability is already very small and the evidence is much weaker than for the NORMAL entry. If refined, only a minor downward adjustment is warranted."
+                }
+            ]
+        },
+        {
+            "cpt": "PCWP",
+            "risk_level": "medium",
+            "number_of_failure_scenarios": 51,
+            "main_problem": "PCWP shows some failure concentration on the same upstream filling-volume pattern, especially for LVEDVOLUME=HIGH leading to PCWP=HIGH, but the path-level diagnosis remained uncertain and the parameter also appears frequently in successes. This makes PCWP a secondary search-space candidate rather than a primary target.",
+            "suspicious_parameters": [
+                {
+                    "rank": 1,
+                    "parameter": "Column 2 \u2192 HIGH",
+                    "failure_weight": 51,
+                    "success_weight": 75,
+                    "failure_to_success_ratio": 0.68,
+                    "argmax_probability": 0.75,
+                    "recommended_adjustment": "slightly_increase",
+                    "justification": "If elevated filling volume is being underexpressed downstream, modestly strengthening PCWP=HIGH for LVEDVOLUME=HIGH is directionally sensible. However, the substantial success activation argues for only a cautious adjustment."
+                }
+            ]
+        }
+    ],
+    "overall_summary": "CVP is the only well-supported refinement target, with strong failure-specific evidence in the LVEDVOLUME=HIGH column. To satisfy the need for at least two CPTs when evidence is available, PCWP can be included as a lower-priority secondary candidate, but its support is clearly weaker and more uncertain."
+}

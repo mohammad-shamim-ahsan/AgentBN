@@ -110,6 +110,15 @@ all_samples = pd.concat(
     ignore_index=True
 )
 
+# Apply benchmark-specific state renaming before normalization
+for node_name, mapping in STATE_MAPPING.items():
+    if node_name not in all_samples.columns:
+        raise ValueError(
+            f"Mapped node {node_name!r} not found in raw CSVs"
+        )
+
+    all_samples[node_name] = all_samples[node_name].replace(mapping)
+
 # Normalize using exact state labels from the ground-truth BN
 all_samples = normalize_states(all_samples, bn_json)
 
@@ -124,7 +133,7 @@ RANDOM_SEED_B = 42
 # Same number of evidence nodes as Experiment A
 NUM_EVIDENCE_B = len(EVIDENCE_NODES)
 
-# All available ALARM nodes except the primary target
+# All available benchmark nodes except the primary target
 candidate_evidence_nodes = sorted(
     (set(EVIDENCE_NODES) | set(CROSS_TARGET_NODES))
     & set(all_samples.columns)
@@ -266,7 +275,6 @@ for target_index, target in enumerate(
 # ============================================================
 # Experiment B: Combined Secondary-Target CSV
 # ============================================================
-
 combined_secondary_b = pd.concat(
     secondary_dfs_b,
     ignore_index=True

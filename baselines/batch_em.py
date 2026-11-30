@@ -31,7 +31,7 @@ parser.add_argument(
 parser.add_argument(
     "--oracle-size",
     type=int,
-    default=5,
+    default=0,
     help="Number of CPTs included in the oracle set",
 )
 
@@ -95,7 +95,7 @@ print(f"Number of CPTs:  {len(model.get_cpds())}")
 # ==================================================
 # Step 2: Load and split training data
 # ==================================================
-full_train_data = pd.read_csv(TRAIN_CSV)
+full_train_data = pd.read_csv(TRAIN_CSV, dtype=str, keep_default_na=False,)
 
 print("\n=== Original training data ===")
 print(f"Number of scenarios: {len(full_train_data)}")
@@ -180,55 +180,6 @@ else:
     print("Mode: Oracle-restricted Batch EM")
     print(f"Oracle size: {ORACLE_SIZE}")
     print(f"Oracle CPTs: {ORACLE_CPTS}")
-
-
-# ==================================================
-# Archived implementation: pgmpy built-in Batch EM
-# ==================================================
-#
-# The built-in pgmpy ExpectationMaximization estimator was
-# initially tested for this baseline. It was not used in the
-# final implementation because its E-step expands latent-state
-# configurations, which became computationally infeasible for
-# the partially observed ALARM scenarios.
-#
-# This block is retained only for archival/reference purposes.
-#
-# from pgmpy.estimators import ExpectationMaximization
-#
-# init_cpds = {
-#     cpd.variable: cpd.copy()
-#     for cpd in model.get_cpds()
-# }
-#
-# latent_card = {
-#     variable: model.get_cpds(variable).variable_card
-#     for variable in latent_nodes
-# }
-#
-# state_names = {}
-#
-# for cpd in model.get_cpds():
-#     for variable, states in cpd.state_names.items():
-#         state_names[variable] = list(states)
-#
-# em = ExpectationMaximization(
-#     model=model,
-#     data=train_data,
-#     state_names=state_names,
-# )
-#
-# learned_cpds = em.get_parameters(
-#     latent_card=latent_card,
-#     init_cpds=init_cpds,
-#     max_iter=1,
-#     atol=1e-8,
-#     n_jobs=1,
-#     batch_size=1,
-#     show_progress=True,
-# )
-#
-# ==================================================
 
 
 # ==================================================
@@ -456,7 +407,7 @@ def update_bn_json_from_model(
 # Step 8: Run Batch EM independently per subset
 # ==================================================
 for subset_id, subset_df in enumerate(
-    train_subsets,
+    train_subsets[1:],
     start=2,
 ):
 
@@ -813,8 +764,6 @@ for subset_id, subset_df in enumerate(
 
     # ==================================================
     # Step 10: Save learned BN
-    #
-    # bn_number == subset_id
     # ==================================================
     store_new_bn(
         bn_number=EM_MAX_ITER,
@@ -869,7 +818,6 @@ for subset_id, subset_df in enumerate(
             f"max change = "
             f"{cpt_change:.10f}"
         )
-
 
     # ==================================================
     # Step 12: Print parameter change history
@@ -937,14 +885,14 @@ print(
 
 print("\nMapping:")
 
-for subset_id, subset in enumerate(
-    train_subsets,
+for subset_id, subset_df in enumerate(
+    train_subsets[1:],
     start=2,
 ):
     print(
         f"  bn_number={EM_MAX_ITER}, "
         f"subset_id={subset_id} "
-        f"({len(subset)} scenarios)"
+        f"({len(subset_df)} scenarios)"
     )
 
 print("\n✓ Batch EM experiment completed.")

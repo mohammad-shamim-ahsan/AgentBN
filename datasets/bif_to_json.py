@@ -563,16 +563,40 @@ def convert_bif(
             network_name=network_name
         )
 
+
 # ============================================================
 # Main
 # ============================================================
-
 if __name__ == "__main__":
 
-    directory = Path("datasets/hailfinder")
+    import sys
+
+    ROOT = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(ROOT))
+
+    from config.benchmark import BENCHMARK
+
+    directory = ROOT / "datasets" / BENCHMARK
+
+    # Automatically locate the BIF file
+    bif_files = sorted(directory.glob("*.bif"))
+
+    if not bif_files:
+        raise FileNotFoundError(
+            f"No BIF file found in {directory}"
+        )
+
+    if len(bif_files) != 1:
+        raise ValueError(
+            f"Expected exactly one BIF file in {directory}; "
+            f"found {bif_files}"
+        )
+
+    print(f"BENCHMARK = {BENCHMARK!r}")
+    print(f"BIF file: {bif_files[0]}")
 
     convert_bif(
-        bif_file=directory / "hailfinder.bif",
+        bif_file=bif_files[0],
         json_file=directory / "BN_gt.json",
         xdsl_file=directory / "BN_gt.xdsl",
     )

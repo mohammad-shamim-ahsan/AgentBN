@@ -291,8 +291,8 @@
     {
       "name": "HYPOVOLEMIA",
       "states": [
-        "TRUE",
-        "FALSE"
+        "Hypovolemia",
+        "No_Hypovolemia"
       ],
       "cpt": {
         "values": [
@@ -319,8 +319,8 @@
       "cpt": {
         "parent_state_order": {
           "HYPOVOLEMIA": [
-            "TRUE",
-            "FALSE"
+            "Hypovolemia",
+            "No_Hypovolemia"
           ],
           "LVFAILURE": [
             "TRUE",
@@ -380,8 +380,8 @@
       "cpt": {
         "parent_state_order": {
           "HYPOVOLEMIA": [
-            "TRUE",
-            "FALSE"
+            "Hypovolemia",
+            "No_Hypovolemia"
           ],
           "LVFAILURE": [
             "TRUE",

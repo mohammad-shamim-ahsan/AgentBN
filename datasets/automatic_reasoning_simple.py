@@ -275,18 +275,18 @@ if __name__ == "__main__":
     print(f"Experiment B evidence nodes: {EVIDENCE_NODES_B}")
     print(f"Experiment B secondary targets: {CROSS_TARGET_NODES_B}")
 
-    # ------------------------------------------------------------
-    # Load AgentBN models once, indexed by learned subset
-    # ------------------------------------------------------------
-    agentbn_by_subset = {}
-    with open(AGENTBN_SUBSET_BN_FILE, "r", encoding="utf-8") as f:
-        for line in f:
-            if not line.strip():
-                continue
-            record = json.loads(line)
-            if "subset_id" in record and "bn" in record:
-                # Keep first matching record, as in the original AgentBN loop.
-                agentbn_by_subset.setdefault(record["subset_id"], record["bn"])
+    # # ------------------------------------------------------------
+    # # Load AgentBN models once, indexed by learned subset
+    # # ------------------------------------------------------------
+    # agentbn_by_subset = {}
+    # with open(AGENTBN_SUBSET_BN_FILE, "r", encoding="utf-8") as f:
+    #     for line in f:
+    #         if not line.strip():
+    #             continue
+    #         record = json.loads(line)
+    #         if "subset_id" in record and "bn" in record:
+    #             # Keep first matching record, as in the original AgentBN loop.
+    #             agentbn_by_subset.setdefault(record["subset_id"], record["bn"])
 
     
     # ------------------------------------------------------------
@@ -366,58 +366,25 @@ if __name__ == "__main__":
     # print("\nExperiment B: primary target")
     # evaluate_primary_b(flawed_bn_json, PRIMARY_CSV_B, "Original BN")
 
-    # ============================================================
-    # 3. AGENTBN: each independently learned BN
-    # ============================================================
-    for learned_subset_id in range(2, 5):
-        print("\n" + "=" * 60)
-        print(f"AGENTBN LEARNED FROM SUBSET {learned_subset_id}")
-        print("=" * 60)
-
-        bn_json = agentbn_by_subset.get(learned_subset_id)
-        if bn_json is None:
-            raise ValueError(
-                f"No AgentBN found for subset_id={learned_subset_id}"
-            )
-
-        evaluate_training_subsets(bn_json, train_subsets, learned_subset_id)
-        evaluate_held_out(bn_json, TEST_CSV)
-
-        print("\nExperiment A: secondary targets")
-        evaluate_cross_targets(bn_json, CROSS_TARGET_NODES, DATASET_DIR)
-
-        print("\nExperiment B: secondary targets")
-        evaluate_cross_targets(
-            bn_json, CROSS_TARGET_NODES_B, DATASET_DIR, suffix="_exp_b"
-        )
-
-        print("\nExperiment B: primary target")
-        evaluate_primary_b(bn_json, PRIMARY_CSV_B, "AgentBN")
-
-    
     # # ============================================================
-    # # 4. SENSITIVITY ANALYSIS: each independently refined BN
+    # # 3. AGENTBN: each independently learned BN
     # # ============================================================
     # for learned_subset_id in range(2, 5):
     #     print("\n" + "=" * 60)
-    #     print(f"SENSITIVITY ANALYSIS BN LEARNED FROM SUBSET {learned_subset_id}")
+    #     print(f"AGENTBN LEARNED FROM SUBSET {learned_subset_id}")
     #     print("=" * 60)
 
-    #     bn_json = sensitivity_by_subset.get(learned_subset_id)
-
+    #     bn_json = agentbn_by_subset.get(learned_subset_id)
     #     if bn_json is None:
     #         raise ValueError(
-    #             f"No sensitivity analysis BN found for "
-    #             f"subset_id={learned_subset_id}"
+    #             f"No AgentBN found for subset_id={learned_subset_id}"
     #         )
 
     #     evaluate_training_subsets(bn_json, train_subsets, learned_subset_id)
     #     evaluate_held_out(bn_json, TEST_CSV)
 
     #     print("\nExperiment A: secondary targets")
-    #     evaluate_cross_targets(
-    #         bn_json, CROSS_TARGET_NODES, DATASET_DIR
-    #     )
+    #     evaluate_cross_targets(bn_json, CROSS_TARGET_NODES, DATASET_DIR)
 
     #     print("\nExperiment B: secondary targets")
     #     evaluate_cross_targets(
@@ -425,4 +392,37 @@ if __name__ == "__main__":
     #     )
 
     #     print("\nExperiment B: primary target")
-    #     evaluate_primary_b(bn_json, PRIMARY_CSV_B, "Sensitivity Analysis")
+    #     evaluate_primary_b(bn_json, PRIMARY_CSV_B, "AgentBN")
+
+    
+    # ============================================================
+    # 4. SENSITIVITY ANALYSIS: each independently refined BN
+    # ============================================================
+    for learned_subset_id in range(2, 5):
+        print("\n" + "=" * 60)
+        print(f"SENSITIVITY ANALYSIS BN LEARNED FROM SUBSET {learned_subset_id}")
+        print("=" * 60)
+
+        bn_json = sensitivity_by_subset.get(learned_subset_id)
+
+        if bn_json is None:
+            raise ValueError(
+                f"No sensitivity analysis BN found for "
+                f"subset_id={learned_subset_id}"
+            )
+
+        evaluate_training_subsets(bn_json, train_subsets, learned_subset_id)
+        evaluate_held_out(bn_json, TEST_CSV)
+
+        print("\nExperiment A: secondary targets")
+        evaluate_cross_targets(
+            bn_json, CROSS_TARGET_NODES, DATASET_DIR
+        )
+
+        print("\nExperiment B: secondary targets")
+        evaluate_cross_targets(
+            bn_json, CROSS_TARGET_NODES_B, DATASET_DIR, suffix="_exp_b"
+        )
+
+        print("\nExperiment B: primary target")
+        evaluate_primary_b(bn_json, PRIMARY_CSV_B, "Sensitivity Analysis")

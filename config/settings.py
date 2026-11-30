@@ -7,7 +7,7 @@ import json
 # BENCHMARK
 # ======================================================
 
-BENCHMARK = os.getenv("BENCHMARK", "alarm")
+from config.benchmark import BENCHMARK
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -110,6 +110,18 @@ elif BENCHMARK == "lung_cancer":
     EXCLUDE_EVIDENCE_NODES = False
 elif BENCHMARK == "alarm":
     EXCLUDE_EVIDENCE_NODES = False
+
+
+BENCHMARK_STATE_MAPPINGS = {
+    "alarm": {
+        "HYPOVOLEMIA": {
+            "TRUE": "Hypovolemia",
+            "FALSE": "No_Hypovolemia"
+        }
+    }
+}
+
+STATE_MAPPING = BENCHMARK_STATE_MAPPINGS.get(BENCHMARK, {})
 
 
 # ======================================================

@@ -1404,7 +1404,7 @@ def run_evaluation(bn_json, bn_number=None, temperature=0.3, dataset_file=None):
     if dataset_file is None:
         dataset_file = TRAIN_CSV
     
-    df = pd.read_csv(dataset_file, dtype=str, keep_default_na=False)
+    df = pd.read_csv(dataset_file)
     
     # --------------------------------------------------
     # Step 1: Build BN model

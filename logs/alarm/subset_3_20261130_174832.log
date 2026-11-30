@@ -1,0 +1,2503 @@
+Number of cross-target nodes: 29
+AgentBN subset 3: 330 scenarios
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/last_proposed_bn.jsonl
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/dangerous_cpt_report.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/diagnostic_report.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/restart_final_bns.jsonl
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/restart_bn_analysis.jsonl
+
+==============================
+PIPELINE RESTART #0
+==============================
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/last_proposed_bn.jsonl
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/dangerous_cpt_report.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/diagnostic_report.json
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.79 %
+Total: 330
+Successes: 260
+Failures: 70
+Flawed BN Accuracy: 78.79%
+Initial Acceptance Threshold: 85.15%
+
+Initial Generation Attempt 0
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.79%
+
+Workflow analysis for BN #0 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: []
+Baseline modified CPT count: 0
+Valid response received on attempt 1.
+Selected baseline BN: 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7848
+Failures: 71
+Successes: 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+Accuracy = 78.48%
+
+Initial Generation Attempt 1
+Removed workflow analysis for BN #0 from /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.79%
+
+Workflow analysis for BN #0 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: []
+Baseline modified CPT count: 0
+Valid response received on attempt 1.
+Selected baseline BN: 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7848
+Failures: 71
+Successes: 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+Accuracy = 78.48%
+
+Initial Generation Attempt 2
+Removed workflow analysis for BN #0 from /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.79%
+
+Workflow analysis for BN #0 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: []
+Baseline modified CPT count: 0
+Valid response received on attempt 1.
+Selected baseline BN: 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7848
+Failures: 71
+Successes: 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+Accuracy = 78.48%
+Threshold (85.15%) not reached after 3 attempts. Using best generated BN (78.48%).
+Removed workflow analysis for BN #0 from /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+
+Initial BN generated
+
+===== ITERATION 1 =====
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.48%
+
+Workflow analysis for BN #1 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 79.7 %
+Total: 330
+Successes: 263
+Failures: 67
+
+Candidate 2: Accuracy = 0.7970, Failures = 67, Successes = 263
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 3
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Accuracy improved from 78.48% to 80.30%.
+
+===== ITERATION 2 =====
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 80.30%
+
+Workflow analysis for BN #2 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 1: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 2: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Accuracy did not improve. Need improvement from 80.30% 
+Removed 1 record(s) with bn_number=3
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 1: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 2: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+Removed 1 record(s) with bn_number=3
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 1: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 2: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+Removed 1 record(s) with bn_number=3
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 1: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 2: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+No improvement after 3 retries. Selecting best retry candidate (accuracy=80.30%).
+Removed 1 record(s) with bn_number=3
+Continuing with retry candidate (accuracy=80.30%).
+
+===== ITERATION 3 =====
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 80.30%
+
+Workflow analysis for BN #3 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 1: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 2: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Accuracy did not improve. Need improvement from 80.30% 
+Removed 1 record(s) with bn_number=4
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 1: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 2: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+Removed 1 record(s) with bn_number=4
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.91 %
+Total: 330
+Successes: 267
+Failures: 63
+
+Candidate 1: Accuracy = 0.8091, Failures = 63, Successes = 267
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+Candidate 2: Accuracy = 0.8152, Failures = 61, Successes = 269
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Candidate 3: Accuracy = 0.8182, Failures = 60, Successes = 270
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 3
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8182
+Failures: 60
+Successes: 270
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Accuracy improved from 80.30% to 81.82%.
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.79 %
+Total: 330
+Successes: 260
+Failures: 70
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+
+Best BN Number: 4
+Best BN Accuracy: 0.8181818181818182
+Saved CPT identity comparison to /home/shamim_ist/AgentBN/workspace/alarm/cpt_comparison_analysis.json
+BN number: 4
+Agent change verdict: poor
+Expected changed CPTs: ['PCWP', 'VENTLUNG']
+Agent changed CPTs: ['BP', 'CVP']
+Unexpected changed CPTs: ['BP', 'CVP']
+{'bn_number': 4, 'agent_changed_cpt_count': 2, 'agent_changed_cpts': ['BP', 'CVP'], 'agent_change_report': {'verdict': 'poor', 'total_cpts': 37, 'expected_changed_count': 2, 'expected_changed_cpts': ['PCWP', 'VENTLUNG'], 'agent_changed_count': 2, 'agent_changed_cpts': ['BP', 'CVP'], 'matched_expected_count': 0, 'matched_expected_cpts': [], 'missed_expected_count': 2, 'missed_expected_cpts': ['PCWP', 'VENTLUNG'], 'unexpected_changed_count': 2, 'unexpected_changed_cpts': ['BP', 'CVP'], 'unflawed_cpt_count': 35, 'untouched_unflawed_count': 33, 'untouched_unflawed_cpts': ['ANAPHYLAXIS', 'ARTCO2', 'CATECHOL', 'CO', 'DISCONNECT', 'ERRCAUTER', 'ERRLOWOUTPUT', 'EXPCO2', 'FIO2', 'HISTORY', 'HR', 'HRBP', 'HREKG', 'HRSAT', 'HYPOVOLEMIA', 'INSUFFANESTH', 'INTUBATION', 'KINKEDTUBE', 'LVEDVOLUME', 'LVFAILURE', 'MINVOL', 'MINVOLSET', 'PAP', 'PRESS', 'PULMEMBOLUS', 'PVSAT', 'SAO2', 'SHUNT', 'STROKEVOLUME', 'TPR', 'VENTALV', 'VENTMACH', 'VENTTUBE'], 'expected_change_recall': 0.0, 'unexpected_change_rate': 0.0571, 'unflawed_preservation_rate': 0.9429}}
+======================================================================
+Overall Average CPT KL = 0.01654621
+======================================================================
+Overall CPT RMSE = 0.04006560
+======================================================================
+Overall Average Hellinger = 0.02468566
+###------------------------------###
+
+Restart 0 finished.
+###------------------------------###
+
+==============================
+PIPELINE RESTART #1
+==============================
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/last_proposed_bn.jsonl
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/dangerous_cpt_report.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/diagnostic_report.json
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.79 %
+Total: 330
+Successes: 260
+Failures: 70
+Flawed BN Accuracy: 78.79%
+Initial Acceptance Threshold: 85.15%
+
+Initial Generation Attempt 0
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.79%
+
+Workflow analysis for BN #0 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: []
+Baseline modified CPT count: 0
+Valid response received on attempt 1.
+Selected baseline BN: 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7848
+Failures: 71
+Successes: 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+Accuracy = 78.48%
+
+Initial Generation Attempt 1
+Removed workflow analysis for BN #0 from /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.79%
+
+Workflow analysis for BN #0 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: []
+Baseline modified CPT count: 0
+Valid response received on attempt 1.
+Selected baseline BN: 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 79.7 %
+Total: 330
+Successes: 263
+Failures: 67
+
+Candidate 1: Accuracy = 0.7970, Failures = 67, Successes = 263
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7970
+Failures: 67
+Successes: 263
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 79.7 %
+Total: 330
+Successes: 263
+Failures: 67
+Accuracy = 79.70%
+
+Initial Generation Attempt 2
+Removed workflow analysis for BN #0 from /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.79%
+
+Workflow analysis for BN #0 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: []
+Baseline modified CPT count: 0
+Valid response received on attempt 1.
+Selected baseline BN: 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.0 %
+Total: 330
+Successes: 264
+Failures: 66
+
+Candidate 3: Accuracy = 0.8000, Failures = 66, Successes = 264
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 3
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8000
+Failures: 66
+Successes: 264
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.0 %
+Total: 330
+Successes: 264
+Failures: 66
+Accuracy = 80.00%
+Threshold (85.15%) not reached after 3 attempts. Using best generated BN (80.00%).
+Removed workflow analysis for BN #0 from /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+
+Initial BN generated
+
+===== ITERATION 1 =====
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.0 %
+Total: 330
+Successes: 264
+Failures: 66
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 80.00%
+
+Workflow analysis for BN #1 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 3
+Modified CPTs: ['CVP', 'PCWP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Accuracy improved from 80.00% to 80.30%.
+
+===== ITERATION 2 =====
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 80.30%
+
+Workflow analysis for BN #2 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: ['CVP', 'PCWP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7848
+Failures: 71
+Successes: 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Accuracy did not improve. Need improvement from 80.30% 
+Removed 1 record(s) with bn_number=3
+Baseline modified CPTs: ['CVP', 'PCWP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 79.7 %
+Total: 330
+Successes: 263
+Failures: 67
+
+Candidate 1: Accuracy = 0.7970, Failures = 67, Successes = 263
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 79.39 %
+Total: 330
+Successes: 262
+Failures: 68
+
+Candidate 3: Accuracy = 0.7939, Failures = 68, Successes = 262
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7970
+Failures: 67
+Successes: 263
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 79.7 %
+Total: 330
+Successes: 263
+Failures: 67
+Removed 1 record(s) with bn_number=3
+Baseline modified CPTs: ['CVP', 'PCWP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 2: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 2
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+Removed 1 record(s) with bn_number=3
+Baseline modified CPTs: ['CVP', 'PCWP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 3
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8030
+Failures: 65
+Successes: 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+No improvement after 3 retries. Selecting best retry candidate (accuracy=80.30%).
+Removed 1 record(s) with bn_number=3
+Continuing with retry candidate (accuracy=80.30%).
+
+===== ITERATION 3 =====
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 80.30%
+
+Workflow analysis for BN #3 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: ['CVP', 'PCWP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7848
+Failures: 71
+Successes: 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Accuracy did not improve. Need improvement from 80.30% 
+Removed 1 record(s) with bn_number=4
+Baseline modified CPTs: ['CVP', 'PCWP']
+Baseline modified CPT count: 2
+[Format Retry 1/2] Expecting ',' delimiter: line 256 column 13 (char 5124)
+Valid response received on attempt 2.
+Selected baseline BN: 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Candidate 2: Accuracy = 0.8182, Failures = 60, Successes = 270
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 3: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 2
+Modified CPTs: ['CVP', 'PCWP']
+Accuracy: 0.8182
+Failures: 60
+Successes: 270
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Accuracy improved from 80.30% to 81.82%.
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.79 %
+Total: 330
+Successes: 260
+Failures: 70
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.0 %
+Total: 330
+Successes: 264
+Failures: 66
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+
+Best BN Number: 4
+Best BN Accuracy: 0.8181818181818182
+Saved CPT identity comparison to /home/shamim_ist/AgentBN/workspace/alarm/cpt_comparison_analysis.json
+BN number: 4
+Agent change verdict: good
+Expected changed CPTs: ['PCWP', 'VENTLUNG']
+Agent changed CPTs: ['CVP', 'PCWP']
+Unexpected changed CPTs: ['CVP']
+{'bn_number': 4, 'agent_changed_cpt_count': 2, 'agent_changed_cpts': ['CVP', 'PCWP'], 'agent_change_report': {'verdict': 'good', 'total_cpts': 37, 'expected_changed_count': 2, 'expected_changed_cpts': ['PCWP', 'VENTLUNG'], 'agent_changed_count': 2, 'agent_changed_cpts': ['CVP', 'PCWP'], 'matched_expected_count': 1, 'matched_expected_cpts': ['PCWP'], 'missed_expected_count': 1, 'missed_expected_cpts': ['VENTLUNG'], 'unexpected_changed_count': 1, 'unexpected_changed_cpts': ['CVP'], 'unflawed_cpt_count': 35, 'untouched_unflawed_count': 34, 'untouched_unflawed_cpts': ['ANAPHYLAXIS', 'ARTCO2', 'BP', 'CATECHOL', 'CO', 'DISCONNECT', 'ERRCAUTER', 'ERRLOWOUTPUT', 'EXPCO2', 'FIO2', 'HISTORY', 'HR', 'HRBP', 'HREKG', 'HRSAT', 'HYPOVOLEMIA', 'INSUFFANESTH', 'INTUBATION', 'KINKEDTUBE', 'LVEDVOLUME', 'LVFAILURE', 'MINVOL', 'MINVOLSET', 'PAP', 'PRESS', 'PULMEMBOLUS', 'PVSAT', 'SAO2', 'SHUNT', 'STROKEVOLUME', 'TPR', 'VENTALV', 'VENTMACH', 'VENTTUBE'], 'expected_change_recall': 0.5, 'unexpected_change_rate': 0.0286, 'unflawed_preservation_rate': 0.9714}}
+======================================================================
+Overall Average CPT KL = 0.01663844
+======================================================================
+Overall CPT RMSE = 0.03932864
+======================================================================
+Overall Average Hellinger = 0.02346148
+###------------------------------###
+
+Restart 1 finished.
+###------------------------------###
+
+==============================
+PIPELINE RESTART #2
+==============================
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/last_proposed_bn.jsonl
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/dangerous_cpt_report.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json
+Cleared: /home/shamim_ist/AgentBN/workspace/alarm/diagnostic_report.json
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.79 %
+Total: 330
+Successes: 260
+Failures: 70
+Flawed BN Accuracy: 78.79%
+Initial Acceptance Threshold: 85.15%
+
+Initial Generation Attempt 0
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.79%
+
+Workflow analysis for BN #0 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: []
+Baseline modified CPT count: 0
+Valid response received on attempt 1.
+Selected baseline BN: 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Candidate 1: Accuracy = 0.8182, Failures = 60, Successes = 270
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Candidate 2: Accuracy = 0.8182, Failures = 60, Successes = 270
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Candidate 3: Accuracy = 0.8182, Failures = 60, Successes = 270
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8182
+Failures: 60
+Successes: 270
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+Accuracy = 81.82%
+
+Initial Generation Attempt 1
+Removed workflow analysis for BN #0 from /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.79%
+
+Workflow analysis for BN #0 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: []
+Baseline modified CPT count: 0
+Valid response received on attempt 1.
+Selected baseline BN: 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7848
+Failures: 71
+Successes: 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+Accuracy = 78.48%
+
+Initial Generation Attempt 2
+Removed workflow analysis for BN #0 from /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 78.79%
+
+Workflow analysis for BN #0 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: []
+Baseline modified CPT count: 0
+Valid response received on attempt 1.
+Selected baseline BN: 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 1: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 2: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+
+Candidate 3: Accuracy = 0.7848, Failures = 71, Successes = 259
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.7848
+Failures: 71
+Successes: 259
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.48 %
+Total: 330
+Successes: 259
+Failures: 71
+Accuracy = 78.48%
+Threshold (85.15%) not reached after 3 attempts. Using best generated BN (81.82%).
+Removed workflow analysis for BN #0 from /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+
+Initial BN generated
+
+===== ITERATION 1 =====
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 81.82%
+
+Workflow analysis for BN #1 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+Candidate 1: Accuracy = 0.8152, Failures = 61, Successes = 269
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.61 %
+Total: 330
+Successes: 266
+Failures: 64
+
+Candidate 2: Accuracy = 0.8061, Failures = 64, Successes = 266
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 3: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'LVEDVOLUME']
+Accuracy: 0.8152
+Failures: 61
+Successes: 269
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+Accuracy did not improve. Need improvement from 81.82% 
+Removed 1 record(s) with bn_number=2
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.91 %
+Total: 330
+Successes: 267
+Failures: 63
+
+Candidate 1: Accuracy = 0.8091, Failures = 63, Successes = 267
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.3 %
+Total: 330
+Successes: 265
+Failures: 65
+
+Candidate 2: Accuracy = 0.8030, Failures = 65, Successes = 265
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Candidate 3: Accuracy = 0.8182, Failures = 60, Successes = 270
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 3
+Modified CPTs: ['CVP', 'LVEDVOLUME']
+Accuracy: 0.8182
+Failures: 60
+Successes: 270
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+Removed 1 record(s) with bn_number=2
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.91 %
+Total: 330
+Successes: 267
+Failures: 63
+
+Candidate 1: Accuracy = 0.8091, Failures = 63, Successes = 267
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.91 %
+Total: 330
+Successes: 267
+Failures: 63
+
+Candidate 2: Accuracy = 0.8091, Failures = 63, Successes = 267
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Candidate 3: Accuracy = 0.8182, Failures = 60, Successes = 270
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 3
+Modified CPTs: ['CVP', 'LVEDVOLUME']
+Accuracy: 0.8182
+Failures: 60
+Successes: 270
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+Removed 1 record(s) with bn_number=2
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+Candidate 1: Accuracy = 0.8152, Failures = 61, Successes = 269
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.61 %
+Total: 330
+Successes: 266
+Failures: 64
+
+Candidate 2: Accuracy = 0.8061, Failures = 64, Successes = 266
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+Candidate 3: Accuracy = 0.8152, Failures = 61, Successes = 269
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'LVEDVOLUME']
+Accuracy: 0.8152
+Failures: 61
+Successes: 269
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+No improvement after 3 retries. Selecting best retry candidate (accuracy=81.82%).
+Removed 1 record(s) with bn_number=2
+Continuing with retry candidate (accuracy=81.82%).
+
+===== ITERATION 2 =====
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 81.82%
+
+Workflow analysis for BN #2 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 1: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 2: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.91 %
+Total: 330
+Successes: 267
+Failures: 63
+
+Candidate 3: Accuracy = 0.8091, Failures = 63, Successes = 267
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8121
+Failures: 62
+Successes: 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Accuracy did not improve. Need improvement from 81.82% 
+Removed 1 record(s) with bn_number=3
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 1: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 2: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.91 %
+Total: 330
+Successes: 267
+Failures: 63
+
+Candidate 3: Accuracy = 0.8091, Failures = 63, Successes = 267
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8121
+Failures: 62
+Successes: 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+Removed 1 record(s) with bn_number=3
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 1: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 2: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.91 %
+Total: 330
+Successes: 267
+Failures: 63
+
+Candidate 3: Accuracy = 0.8091, Failures = 63, Successes = 267
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8121
+Failures: 62
+Successes: 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+Removed 1 record(s) with bn_number=3
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.91 %
+Total: 330
+Successes: 267
+Failures: 63
+
+Candidate 1: Accuracy = 0.8091, Failures = 63, Successes = 267
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 80.91 %
+Total: 330
+Successes: 267
+Failures: 63
+
+Candidate 2: Accuracy = 0.8091, Failures = 63, Successes = 267
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+Candidate 3: Accuracy = 0.8152, Failures = 61, Successes = 269
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 3
+Modified CPTs: ['CVP', 'LVEDVOLUME']
+Accuracy: 0.8152
+Failures: 61
+Successes: 269
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+No improvement after 3 retries. Selecting best retry candidate (accuracy=81.52%).
+Removed 1 record(s) with bn_number=3
+Continuing with retry candidate (accuracy=81.52%).
+
+===== ITERATION 3 =====
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+Activation trace saved to /home/shamim_ist/AgentBN/workspace/alarm/activation_trace.csv
+Failure parameter statistics saved to '/home/shamim_ist/AgentBN/workspace/alarm/failure_parameter_statistics.json'
+Valid response received on attempt 1.
+Valid response received on attempt 1.
+
+===================================================
+
+Accuracy: 81.52%
+
+Workflow analysis for BN #3 stored in /home/shamim_ist/AgentBN/workspace/alarm/bn_analysis.json
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 1: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 2: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 3: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 1
+Modified CPTs: ['CVP', 'BP']
+Accuracy: 0.8121
+Failures: 62
+Successes: 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Accuracy did not improve. Need improvement from 81.52% 
+Removed 1 record(s) with bn_number=4
+Baseline modified CPTs: ['CVP', 'BP']
+Baseline modified CPT count: 2
+Valid response received on attempt 1.
+Selected baseline BN: 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 1: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.21 %
+Total: 330
+Successes: 268
+Failures: 62
+
+Candidate 2: Accuracy = 0.8121, Failures = 62, Successes = 268
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Candidate 3: Accuracy = 0.8182, Failures = 60, Successes = 270
+
+========================================
+BEST REFINEMENT CANDIDATE
+========================================
+Candidate: 3
+Modified CPTs: ['CVP', 'LVEDVOLUME']
+Accuracy: 0.8182
+Failures: 60
+Successes: 270
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+Accuracy improved from 81.52% to 81.82%.
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 78.79 %
+Total: 330
+Successes: 260
+Failures: 70
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.52 %
+Total: 330
+Successes: 269
+Failures: 61
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+
+Best BN Number: 4
+Best BN Accuracy: 0.8181818181818182
+Saved CPT identity comparison to /home/shamim_ist/AgentBN/workspace/alarm/cpt_comparison_analysis.json
+BN number: 4
+Agent change verdict: poor
+Expected changed CPTs: ['PCWP', 'VENTLUNG']
+Agent changed CPTs: ['CVP', 'LVEDVOLUME']
+Unexpected changed CPTs: ['CVP', 'LVEDVOLUME']
+{'bn_number': 4, 'agent_changed_cpt_count': 2, 'agent_changed_cpts': ['CVP', 'LVEDVOLUME'], 'agent_change_report': {'verdict': 'poor', 'total_cpts': 37, 'expected_changed_count': 2, 'expected_changed_cpts': ['PCWP', 'VENTLUNG'], 'agent_changed_count': 2, 'agent_changed_cpts': ['CVP', 'LVEDVOLUME'], 'matched_expected_count': 0, 'matched_expected_cpts': [], 'missed_expected_count': 2, 'missed_expected_cpts': ['PCWP', 'VENTLUNG'], 'unexpected_changed_count': 2, 'unexpected_changed_cpts': ['CVP', 'LVEDVOLUME'], 'unflawed_cpt_count': 35, 'untouched_unflawed_count': 33, 'untouched_unflawed_cpts': ['ANAPHYLAXIS', 'ARTCO2', 'BP', 'CATECHOL', 'CO', 'DISCONNECT', 'ERRCAUTER', 'ERRLOWOUTPUT', 'EXPCO2', 'FIO2', 'HISTORY', 'HR', 'HRBP', 'HREKG', 'HRSAT', 'HYPOVOLEMIA', 'INSUFFANESTH', 'INTUBATION', 'KINKEDTUBE', 'LVFAILURE', 'MINVOL', 'MINVOLSET', 'PAP', 'PRESS', 'PULMEMBOLUS', 'PVSAT', 'SAO2', 'SHUNT', 'STROKEVOLUME', 'TPR', 'VENTALV', 'VENTMACH', 'VENTTUBE'], 'expected_change_recall': 0.0, 'unexpected_change_rate': 0.0571, 'unflawed_preservation_rate': 0.9429}}
+======================================================================
+Overall Average CPT KL = 0.01637713
+======================================================================
+Overall CPT RMSE = 0.04080881
+======================================================================
+Overall Average Hellinger = 0.02448790
+###------------------------------###
+
+Restart 2 finished.
+###------------------------------###
+Restart: 0
+BN keys: dict_keys(['edges', 'nodes'])
+Evaluating restart 0
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+Restart: 1
+BN keys: dict_keys(['edges', 'nodes'])
+Evaluating restart 1
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+Restart: 2
+BN keys: dict_keys(['edges', 'nodes'])
+Evaluating restart 2
+
+===================================================
+Dataset: agentbn_train_subset_3.csv
+===================================================
+Accuracy: 81.82 %
+Total: 330
+Successes: 270
+Failures: 60
+
+===================================
+BEST RESTART
+===================================
+Restart: 0
+Train Accuracy: 0.8181818181818182
+
+===================================================
+Dataset: /home/shamim_ist/AgentBN/datasets/alarm/combined_test_scenarios.csv
+===================================================
+Accuracy: 80.79 %
+Total: 328
+Successes: 265
+Failures: 63
+Test Accuracy: 0.8079268292682927
+Test Failures:      Scenario      Prediction  Confidence    Ground Truth                                                                   Posterior  Success
+1           2  No_Hypovolemia    0.734803     Hypovolemia  {'Hypovolemia': 0.26519688376914324, 'No_Hypovolemia': 0.7348031162308567}    False
+6           7  No_Hypovolemia    0.566169     Hypovolemia   {'Hypovolemia': 0.4338314822150166, 'No_Hypovolemia': 0.5661685177849833}    False
+18         19  No_Hypovolemia    0.859511     Hypovolemia   {'Hypovolemia': 0.14048912575519792, 'No_Hypovolemia': 0.859510874244802}    False
+24         25  No_Hypovolemia    0.633582     Hypovolemia   {'Hypovolemia': 0.36641822547703895, 'No_Hypovolemia': 0.633581774522961}    False
+31         32  No_Hypovolemia    0.607936     Hypovolemia  {'Hypovolemia': 0.39206449363864987, 'No_Hypovolemia': 0.6079355063613501}    False
+32         33  No_Hypovolemia    0.626264     Hypovolemia   {'Hypovolemia': 0.3737363172583609, 'No_Hypovolemia': 0.6262636827416392}    False
+34         35  No_Hypovolemia    0.555589     Hypovolemia  {'Hypovolemia': 0.44441124264015663, 'No_Hypovolemia': 0.5555887573598435}    False
+36         37  No_Hypovolemia    0.626702     Hypovolemia  {'Hypovolemia': 0.37329814791124716, 'No_Hypovolemia': 0.6267018520887527}    False
+46         47  No_Hypovolemia    0.553911     Hypovolemia  {'Hypovolemia': 0.44608932943482194, 'No_Hypovolemia': 0.5539106705651782}    False
+48         49  No_Hypovolemia    0.608802     Hypovolemia   {'Hypovolemia': 0.3911982674644382, 'No_Hypovolemia': 0.6088017325355618}    False
+52         53  No_Hypovolemia    0.731125     Hypovolemia  {'Hypovolemia': 0.26887510280738963, 'No_Hypovolemia': 0.7311248971926104}    False
+55         56  No_Hypovolemia    0.735168     Hypovolemia   {'Hypovolemia': 0.2648318578642299, 'No_Hypovolemia': 0.7351681421357701}    False
+60         61  No_Hypovolemia    0.625543     Hypovolemia   {'Hypovolemia': 0.3744571324192908, 'No_Hypovolemia': 0.6255428675807092}    False
+67         68  No_Hypovolemia    0.575057  No_Hypovolemia   {'Hypovolemia': 0.4249428174642092, 'No_Hypovolemia': 0.5750571825357909}    False
+68         69  No_Hypovolemia    0.612093     Hypovolemia   {'Hypovolemia': 0.3879069625398045, 'No_Hypovolemia': 0.6120930374601956}    False
+72         73  No_Hypovolemia    0.859008     Hypovolemia  {'Hypovolemia': 0.14099198874409247, 'No_Hypovolemia': 0.8590080112559074}    False
+86         87  No_Hypovolemia    0.625837     Hypovolemia   {'Hypovolemia': 0.37416301439883104, 'No_Hypovolemia': 0.625836985601169}    False
+87         88  No_Hypovolemia    0.572382     Hypovolemia    {'Hypovolemia': 0.427618169924966, 'No_Hypovolemia': 0.5723818300750341}    False
+89         90  No_Hypovolemia    0.559228     Hypovolemia  {'Hypovolemia': 0.44077233863015247, 'No_Hypovolemia': 0.5592276613698475}    False
+107       108  No_Hypovolemia    0.751327     Hypovolemia  {'Hypovolemia': 0.24867251717356967, 'No_Hypovolemia': 0.7513274828264302}    False
+114       115  No_Hypovolemia    0.607498     Hypovolemia     {'Hypovolemia': 0.392502089470974, 'No_Hypovolemia': 0.607497910529026}    False
+117       118  No_Hypovolemia    0.554013     Hypovolemia   {'Hypovolemia': 0.4459867366979209, 'No_Hypovolemia': 0.5540132633020791}    False
+127       128  No_Hypovolemia    0.551769     Hypovolemia  {'Hypovolemia': 0.44823059594448444, 'No_Hypovolemia': 0.5517694040555156}    False
+129       130  No_Hypovolemia    0.734912     Hypovolemia    {'Hypovolemia': 0.265087852040493, 'No_Hypovolemia': 0.7349121479595069}    False
+130       131  No_Hypovolemia    0.861122     Hypovolemia  {'Hypovolemia': 0.13887845800970688, 'No_Hypovolemia': 0.8611215419902931}    False
+133       134  No_Hypovolemia    0.751321     Hypovolemia  {'Hypovolemia': 0.24867946651709616, 'No_Hypovolemia': 0.7513205334829038}    False
+139       140  No_Hypovolemia    0.553016     Hypovolemia   {'Hypovolemia': 0.4469843830714913, 'No_Hypovolemia': 0.5530156169285088}    False
+143       144  No_Hypovolemia    0.552989     Hypovolemia   {'Hypovolemia': 0.4470108207209132, 'No_Hypovolemia': 0.5529891792790869}    False
+145       146  No_Hypovolemia    0.634300     Hypovolemia    {'Hypovolemia': 0.365700200770724, 'No_Hypovolemia': 0.6342997992292759}    False
+155       156  No_Hypovolemia    0.558620     Hypovolemia  {'Hypovolemia': 0.44137961404709053, 'No_Hypovolemia': 0.5586203859529095}    False
+158       159  No_Hypovolemia    0.603023     Hypovolemia   {'Hypovolemia': 0.39697675869094506, 'No_Hypovolemia': 0.603023241309055}    False
+159       160  No_Hypovolemia    0.625543     Hypovolemia   {'Hypovolemia': 0.3744571324192908, 'No_Hypovolemia': 0.6255428675807092}    False
+164       165  No_Hypovolemia    0.600680     Hypovolemia   {'Hypovolemia': 0.3993202703448208, 'No_Hypovolemia': 0.6006797296551791}    False
+166       167  No_Hypovolemia    0.755805     Hypovolemia  {'Hypovolemia': 0.24419532653632853, 'No_Hypovolemia': 0.7558046734636714}    False
+176       177  No_Hypovolemia    0.629756     Hypovolemia  {'Hypovolemia': 0.37024415199433874, 'No_Hypovolemia': 0.6297558480056613}    False
+178       179  No_Hypovolemia    0.752535     Hypovolemia  {'Hypovolemia': 0.24746549458941797, 'No_Hypovolemia': 0.7525345054105821}    False
+184       185  No_Hypovolemia    0.645998     Hypovolemia   {'Hypovolemia': 0.3540015319715594, 'No_Hypovolemia': 0.6459984680284405}    False
+187       188  No_Hypovolemia    0.592512     Hypovolemia  {'Hypovolemia': 0.40748761183436466, 'No_Hypovolemia': 0.5925123881656353}    False
+192       193  No_Hypovolemia    0.749235     Hypovolemia   {'Hypovolemia': 0.25076517563500395, 'No_Hypovolemia': 0.749234824364996}    False
+195       196  No_Hypovolemia    0.654371     Hypovolemia  {'Hypovolemia': 0.34562885482287825, 'No_Hypovolemia': 0.6543711451771218}    False
+200       201  No_Hypovolemia    0.550634     Hypovolemia   {'Hypovolemia': 0.4493658241367313, 'No_Hypovolemia': 0.5506341758632686}    False
+202       203  No_Hypovolemia    0.603476     Hypovolemia  {'Hypovolemia': 0.39652368894205176, 'No_Hypovolemia': 0.6034763110579483}    False
+203       204  No_Hypovolemia    0.613065     Hypovolemia   {'Hypovolemia': 0.3869354977237703, 'No_Hypovolemia': 0.6130645022762298}    False
+213       214  No_Hypovolemia    0.566169     Hypovolemia   {'Hypovolemia': 0.4338314822150166, 'No_Hypovolemia': 0.5661685177849833}    False
+219       220  No_Hypovolemia    0.755805     Hypovolemia  {'Hypovolemia': 0.24419532653632853, 'No_Hypovolemia': 0.7558046734636714}    False
+222       223  No_Hypovolemia    0.633205     Hypovolemia  {'Hypovolemia': 0.36679478930976184, 'No_Hypovolemia': 0.6332052106902382}    False
+224       225  No_Hypovolemia    0.735042     Hypovolemia  {'Hypovolemia': 0.26495832420680837, 'No_Hypovolemia': 0.7350416757931917}    False
+225       226  No_Hypovolemia    0.548609     Hypovolemia  {'Hypovolemia': 0.45139091243106627, 'No_Hypovolemia': 0.5486090875689338}    False
+228       229  No_Hypovolemia    0.590968     Hypovolemia   {'Hypovolemia': 0.4090318604727773, 'No_Hypovolemia': 0.5909681395272227}    False
+232       233  No_Hypovolemia    0.733338     Hypovolemia  {'Hypovolemia': 0.26666209350700343, 'No_Hypovolemia': 0.7333379064929965}    False
+233       234  No_Hypovolemia    0.568788     Hypovolemia   {'Hypovolemia': 0.4312119905560752, 'No_Hypovolemia': 0.5687880094439249}    False
+243       244  No_Hypovolemia    0.631548     Hypovolemia    {'Hypovolemia': 0.36845218670112007, 'No_Hypovolemia': 0.63154781329888}    False
+254       255  No_Hypovolemia    0.601688     Hypovolemia   {'Hypovolemia': 0.39831154766156107, 'No_Hypovolemia': 0.601688452338439}    False
+260       261  No_Hypovolemia    0.731125     Hypovolemia  {'Hypovolemia': 0.26887510280738963, 'No_Hypovolemia': 0.7311248971926104}    False
+264       265  No_Hypovolemia    0.633055     Hypovolemia  {'Hypovolemia': 0.36694529094913786, 'No_Hypovolemia': 0.6330547090508621}    False
+267       268  No_Hypovolemia    0.589966     Hypovolemia    {'Hypovolemia': 0.410033578166585, 'No_Hypovolemia': 0.5899664218334151}    False
+271       272  No_Hypovolemia    0.656370     Hypovolemia   {'Hypovolemia': 0.3436301343807088, 'No_Hypovolemia': 0.6563698656192912}    False
+284       285  No_Hypovolemia    0.753975     Hypovolemia  {'Hypovolemia': 0.24602531124121782, 'No_Hypovolemia': 0.7539746887587822}    False
+288       289  No_Hypovolemia    0.611796     Hypovolemia  {'Hypovolemia': 0.38820448774722965, 'No_Hypovolemia': 0.6117955122527703}    False
+295       296  No_Hypovolemia    0.856460     Hypovolemia  {'Hypovolemia': 0.14354044110145464, 'No_Hypovolemia': 0.8564595588985454}    False
+300       301  No_Hypovolemia    0.723517     Hypovolemia  {'Hypovolemia': 0.27648286721777554, 'No_Hypovolemia': 0.7235171327822245}    False
+310       311  No_Hypovolemia    0.525151     Hypovolemia   {'Hypovolemia': 0.4748494516186244, 'No_Hypovolemia': 0.5251505483813755}    False
+324       325  No_Hypovolemia    0.573103  No_Hypovolemia  {'Hypovolemia': 0.42689696814417644, 'No_Hypovolemia': 0.5731030318558235}    False
+Stored final AgentBN for subset 3 in /home/shamim_ist/AgentBN/workspace/alarm/agentbn_subset_bns.jsonl
+Saved CPT identity comparison to /home/shamim_ist/AgentBN/workspace/alarm/cpt_comparison_analysis.json
+BN number: None
+Agent change verdict: poor
+Expected changed CPTs: ['PCWP', 'VENTLUNG']
+Agent changed CPTs: ['BP', 'CVP']
+Unexpected changed CPTs: ['BP', 'CVP']
+{'bn_number': None, 'agent_changed_cpt_count': 2, 'agent_changed_cpts': ['BP', 'CVP'], 'agent_change_report': {'verdict': 'poor', 'total_cpts': 37, 'expected_changed_count': 2, 'expected_changed_cpts': ['PCWP', 'VENTLUNG'], 'agent_changed_count': 2, 'agent_changed_cpts': ['BP', 'CVP'], 'matched_expected_count': 0, 'matched_expected_cpts': [], 'missed_expected_count': 2, 'missed_expected_cpts': ['PCWP', 'VENTLUNG'], 'unexpected_changed_count': 2, 'unexpected_changed_cpts': ['BP', 'CVP'], 'unflawed_cpt_count': 35, 'untouched_unflawed_count': 33, 'untouched_unflawed_cpts': ['ANAPHYLAXIS', 'ARTCO2', 'CATECHOL', 'CO', 'DISCONNECT', 'ERRCAUTER', 'ERRLOWOUTPUT', 'EXPCO2', 'FIO2', 'HISTORY', 'HR', 'HRBP', 'HREKG', 'HRSAT', 'HYPOVOLEMIA', 'INSUFFANESTH', 'INTUBATION', 'KINKEDTUBE', 'LVEDVOLUME', 'LVFAILURE', 'MINVOL', 'MINVOLSET', 'PAP', 'PRESS', 'PULMEMBOLUS', 'PVSAT', 'SAO2', 'SHUNT', 'STROKEVOLUME', 'TPR', 'VENTALV', 'VENTMACH', 'VENTTUBE'], 'expected_change_recall': 0.0, 'unexpected_change_rate': 0.0571, 'unflawed_preservation_rate': 0.9429}}
+======================================================================
+Overall Average CPT KL = 0.01654621
+======================================================================
+Overall CPT RMSE = 0.04006560
+======================================================================
+Overall Average Hellinger = 0.02468566
+###------------------------------###
+
+Pipeline finished.
+###------------------------------###

@@ -264,7 +264,7 @@ test_csv = TEST_CSV
 
 if SUBSET_ID is not None:
 
-    full_train_data = pd.read_csv(TRAIN_CSV, dtype=str, keep_default_na=False)
+    full_train_data = pd.read_csv(TRAIN_CSV)
 
     # EXACTLY reproduce Batch EM split
     full_train_data = full_train_data.sample(

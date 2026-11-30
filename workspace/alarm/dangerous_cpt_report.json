@@ -4,49 +4,59 @@
         {
             "cpt": "CVP",
             "risk_level": "high",
-            "number_of_failure_scenarios": 45,
-            "main_problem": "The strongest localized evidence is in the CVP CPT for LVEDVOLUME=HIGH, where CVP=NORMAL is activated only in failures and is physiologically less plausible than elevated CVP under high filling volume. This suggests the column is too diffuse away from CVP=HIGH and is a credible direct contributor to misclassification.",
+            "number_of_failure_scenarios": 55,
+            "main_problem": "The strongest localized evidence is at LVEDVOLUME=HIGH, where failure cases repeatedly activate atypical CVP outcomes that are absent from successes. This suggests the LVEDVOLUME\u2192CVP mapping may understate the expected high CVP signal under high filling volume.",
             "suspicious_parameters": [
                 {
                     "rank": 1,
                     "parameter": "Column 2 \u2192 NORMAL",
-                    "failure_weight": 45,
+                    "failure_weight": 55,
                     "success_weight": 0,
-                    "failure_to_success_ratio": 45.0,
-                    "argmax_probability": 0.14,
+                    "failure_to_success_ratio": 55.0,
+                    "argmax_probability": 0.08,
                     "recommended_adjustment": "decrease",
-                    "justification": "With LVEDVOLUME=HIGH, assigning 0.14 to CVP=NORMAL appears too generous given the expected tendency toward elevated venous pressure. Its failure-only activation strongly supports reducing this entry."
+                    "justification": "Given LVEDVOLUME=HIGH, CVP should usually be HIGH rather than NORMAL, and this parameter is activated only in failures. Reducing this probability would strengthen consistency of the filling-pressure signal without conflicting with observed successful behavior."
                 },
                 {
                     "rank": 2,
                     "parameter": "Column 2 \u2192 LOW",
-                    "failure_weight": 6,
+                    "failure_weight": 5,
                     "success_weight": 0,
-                    "failure_to_success_ratio": 6.0,
+                    "failure_to_success_ratio": 5.0,
                     "argmax_probability": 0.01,
                     "recommended_adjustment": "slightly_decrease",
-                    "justification": "LOW CVP under LVEDVOLUME=HIGH is also discordant, but the probability is already very small and the evidence is much weaker than for the NORMAL entry. If refined, only a minor downward adjustment is warranted."
+                    "justification": "LOW CVP under LVEDVOLUME=HIGH is physiologically discordant and appears only in failures, but the evidence is much weaker than for NORMAL. A small downward adjustment is more appropriate than a major change."
                 }
             ]
         },
         {
-            "cpt": "PCWP",
+            "cpt": "BP",
             "risk_level": "medium",
-            "number_of_failure_scenarios": 51,
-            "main_problem": "PCWP shows some failure concentration on the same upstream filling-volume pattern, especially for LVEDVOLUME=HIGH leading to PCWP=HIGH, but the path-level diagnosis remained uncertain and the parameter also appears frequently in successes. This makes PCWP a secondary search-space candidate rather than a primary target.",
+            "number_of_failure_scenarios": 29,
+            "main_problem": "The BP column for CO=LOW and TPR=NORMAL is activated often in both failures and successes, so evidence is not cleanly localized. Still, this CPT sits at the endpoint of the hemodynamic path and modest refinement could help if low-output states are being translated too rigidly into low blood pressure.",
             "suspicious_parameters": [
                 {
                     "rank": 1,
-                    "parameter": "Column 2 \u2192 HIGH",
-                    "failure_weight": 51,
-                    "success_weight": 75,
-                    "failure_to_success_ratio": 0.68,
-                    "argmax_probability": 0.75,
+                    "parameter": "Column 1 \u2192 LOW",
+                    "failure_weight": 29,
+                    "success_weight": 25,
+                    "failure_to_success_ratio": 1.16,
+                    "argmax_probability": 0.98,
+                    "recommended_adjustment": "slightly_decrease",
+                    "justification": "This parameter is nearly deterministic and may overcommit BP to LOW when CO is low but TPR is normal. Because it is also common in successes, only a slight decrease is justified."
+                },
+                {
+                    "rank": 2,
+                    "parameter": "Column 1 \u2192 NORMAL",
+                    "failure_weight": 16,
+                    "success_weight": 14,
+                    "failure_to_success_ratio": 1.14,
+                    "argmax_probability": 0.01,
                     "recommended_adjustment": "slightly_increase",
-                    "justification": "If elevated filling volume is being underexpressed downstream, modestly strengthening PCWP=HIGH for LVEDVOLUME=HIGH is directionally sensible. However, the substantial success activation argues for only a cautious adjustment."
+                    "justification": "A small increase in NORMAL BP probability could soften an overly sharp mapping from low CO to low BP in borderline cases. The mixed failure/success evidence argues for only a conservative adjustment."
                 }
             ]
         }
     ],
-    "overall_summary": "CVP is the only well-supported refinement target, with strong failure-specific evidence in the LVEDVOLUME=HIGH column. To satisfy the need for at least two CPTs when evidence is available, PCWP can be included as a lower-priority secondary candidate, but its support is clearly weaker and more uncertain."
+    "overall_summary": "CVP is the only strongly supported refinement target, with clear failure-specific evidence localized to LVEDVOLUME=HIGH. A second CPT can be reasonably included only at medium confidence, and BP is the best-supported auxiliary candidate because it is downstream on the same hemodynamic pathway, though its evidence remains mixed."
 }

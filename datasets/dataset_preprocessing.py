@@ -29,7 +29,7 @@ CSV_FILES = sorted(CSV_DIR.glob(f"{BENCHMARK}.*.csv"))
 dfs = []
 
 for csv_file in CSV_FILES:
-    df_i = pd.read_csv(csv_file, dtype=str, keep_default_na=False)
+    df_i = pd.read_csv(csv_file, dtype=str)
     dfs.append(df_i)
 
 df = pd.concat(dfs, ignore_index=True)
@@ -175,7 +175,6 @@ bn_json = load_bn(GROUND_TRUTH_BN_FILE)
 # ============================================================
 # Keep only scenarios successfully inferred by GT BN
 # ============================================================
-
 def keep_success_cases(csv_file):
 
     failures, successes, accuracy, results = run_evaluation(
@@ -183,13 +182,13 @@ def keep_success_cases(csv_file):
         csv_file
     )
 
-    df = pd.read_csv(csv_file, dtype=str, keep_default_na=False)
+    df = pd.read_csv(csv_file, dtype={"Ground Truth": str})
 
     # Get successful scenario IDs
-    success_ids = successes["Scenario"].astype(str)
+    success_ids = successes["Scenario"]
 
     # Keep only successful scenarios
-    df = df[df["Scenario #"].astype(str).isin(success_ids)].copy()
+    df = df[df["Scenario #"].isin(success_ids)].copy()
 
     # Reset and renumber
     df = df.reset_index(drop=True)
@@ -270,7 +269,6 @@ for target_index, target in enumerate(CROSS_TARGET_NODES, start=2):
     df = pd.read_csv(
         cross_target_csv,
         dtype=str,
-        keep_default_na=False,
     )
 
     df["Target"] = target

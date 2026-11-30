@@ -196,17 +196,6 @@ elif BENCHMARK == "alarm":
         "PCWP",
     }
 
-    # # Targets for cross-target evaluation (Experiment A)
-    # CROSS_TARGET_NODES = [
-    #     "LVEDVOLUME",   # Direct neighbor
-    #     "PVSAT",        # Indirectly connected
-    #     "LVFAILURE",    # Shared descendant
-    #     "VENTLUNG",     # Hub node
-    #     "ANAPHYLAXIS",  # Peripheral node
-    #     "MINVOLSET",    # Distant node
-    #     "ERRCAUTER",    # Multi-Evidence Parent node
-    # ]
-
     TARGET_NODES_FOR_VALIDATION = {
         "HISTORY",
         "HYPOVOLEMIA",
@@ -283,14 +272,7 @@ elif BENCHMARK == "lung_cancer":
     NUM_CPTS_TO_REFINE = 1
 
 elif BENCHMARK == "alarm":
-    if FLAWED_BN_FILE.name == "flawed_BN_0.json":
-        NUM_CPTS_TO_REFINE = 2
-    
-    elif FLAWED_BN_FILE.name == "flawed_BN_1.json":
-        NUM_CPTS_TO_REFINE = 3
-    
-    else:
-        raise ValueError(f"Unknown flawed BN: {FLAWED_BN_FILE.name}")
+    NUM_CPTS_TO_REFINE = 2
 
 else:
     raise ValueError(f"Unknown benchmark: {BENCHMARK}")

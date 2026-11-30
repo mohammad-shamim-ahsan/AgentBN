@@ -1,89 +1,20 @@
 {
     "bn_number": 3,
     "parameter_statistics": {
-        "STROKEVOLUME": [
+        "LVEDVOLUME": [
             {
                 "column": 1,
-                "state": "LOW",
-                "argmax_probability": 0.5,
-                "failure_weight": 51,
-                "success_weight": 75
+                "state": "HIGH",
+                "argmax_probability": 0.89,
+                "failure_weight": 60,
+                "success_weight": 56
             },
             {
                 "column": 3,
                 "state": "NORMAL",
                 "argmax_probability": 0.9,
-                "failure_weight": 5,
-                "success_weight": 199
-            }
-        ],
-        "CO": [
-            {
-                "column": 6,
-                "state": "LOW",
-                "argmax_probability": 0.8,
-                "failure_weight": 51,
-                "success_weight": 75
-            },
-            {
-                "column": 7,
-                "state": "HIGH",
-                "argmax_probability": 0.95,
-                "failure_weight": 5,
-                "success_weight": 199
-            }
-        ],
-        "CVP": [
-            {
-                "column": 2,
-                "state": "NORMAL",
-                "argmax_probability": 0.14,
-                "failure_weight": 45,
-                "success_weight": 0
-            },
-            {
-                "column": 2,
-                "state": "LOW",
-                "argmax_probability": 0.01,
-                "failure_weight": 6,
-                "success_weight": 0
-            },
-            {
-                "column": 1,
-                "state": "HIGH",
-                "argmax_probability": 0.04,
-                "failure_weight": 5,
-                "success_weight": 9
-            }
-        ],
-        "BP": [
-            {
-                "column": 1,
-                "state": "HIGH",
-                "argmax_probability": 0.02,
-                "failure_weight": 15,
-                "success_weight": 21
-            },
-            {
-                "column": 1,
-                "state": "LOW",
-                "argmax_probability": 0.92,
-                "failure_weight": 20,
-                "success_weight": 28
-            },
-            {
-                "column": 1,
-                "state": "NORMAL",
-                "argmax_probability": 0.06,
-                "failure_weight": 16,
-                "success_weight": 26
-            },
-            {
-                "column": 7,
-                "state": "NORMAL",
-                "argmax_probability": 0.2,
-                "failure_weight": 5,
-                "success_weight": 63
+                "failure_weight": 1,
+                "success_weight": 213
             }
         ],
         "HYPOVOLEMIA": [
@@ -91,31 +22,84 @@
                 "column": 0,
                 "state": "Hypovolemia",
                 "argmax_probability": 0.2,
-                "failure_weight": 51,
-                "success_weight": 75
+                "failure_weight": 60,
+                "success_weight": 56
             },
             {
                 "column": 0,
                 "state": "No_Hypovolemia",
                 "argmax_probability": 0.8,
-                "failure_weight": 5,
-                "success_weight": 199
+                "failure_weight": 1,
+                "success_weight": 213
             }
         ],
-        "LVEDVOLUME": [
+        "CVP": [
+            {
+                "column": 2,
+                "state": "NORMAL",
+                "argmax_probability": 0.08,
+                "failure_weight": 55,
+                "success_weight": 0
+            },
+            {
+                "column": 2,
+                "state": "LOW",
+                "argmax_probability": 0.01,
+                "failure_weight": 5,
+                "success_weight": 0
+            },
             {
                 "column": 1,
                 "state": "HIGH",
-                "argmax_probability": 0.9,
-                "failure_weight": 51,
+                "argmax_probability": 0.06,
+                "failure_weight": 1,
+                "success_weight": 10
+            }
+        ],
+        "BP": [
+            {
+                "column": 1,
+                "state": "NORMAL",
+                "argmax_probability": 0.01,
+                "failure_weight": 16,
+                "success_weight": 14
+            },
+            {
+                "column": 1,
+                "state": "LOW",
+                "argmax_probability": 0.98,
+                "failure_weight": 29,
+                "success_weight": 25
+            },
+            {
+                "column": 1,
+                "state": "HIGH",
+                "argmax_probability": 0.01,
+                "failure_weight": 15,
+                "success_weight": 17
+            },
+            {
+                "column": 7,
+                "state": "NORMAL",
+                "argmax_probability": 0.2,
+                "failure_weight": 1,
                 "success_weight": 75
+            }
+        ],
+        "STROKEVOLUME": [
+            {
+                "column": 1,
+                "state": "LOW",
+                "argmax_probability": 0.5,
+                "failure_weight": 60,
+                "success_weight": 56
             },
             {
                 "column": 3,
                 "state": "NORMAL",
                 "argmax_probability": 0.9,
-                "failure_weight": 5,
-                "success_weight": 199
+                "failure_weight": 1,
+                "success_weight": 213
             }
         ],
         "PCWP": [
@@ -123,15 +107,31 @@
                 "column": 2,
                 "state": "HIGH",
                 "argmax_probability": 0.75,
-                "failure_weight": 51,
-                "success_weight": 75
+                "failure_weight": 60,
+                "success_weight": 56
             },
             {
                 "column": 1,
                 "state": "NORMAL",
                 "argmax_probability": 0.75,
-                "failure_weight": 5,
-                "success_weight": 109
+                "failure_weight": 1,
+                "success_weight": 115
+            }
+        ],
+        "CO": [
+            {
+                "column": 6,
+                "state": "LOW",
+                "argmax_probability": 0.8,
+                "failure_weight": 60,
+                "success_weight": 56
+            },
+            {
+                "column": 7,
+                "state": "HIGH",
+                "argmax_probability": 0.95,
+                "failure_weight": 1,
+                "success_weight": 213
             }
         ]
     }

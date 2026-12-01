@@ -11,8 +11,8 @@ print(f"BENCHMARK = {BENCHMARK!r}")
 
 DATASET_DIR = Path("datasets") / BENCHMARK
 
-TRAIN_CSV = DATASET_DIR / "combined_train_scenarios.csv"
-TEST_CSV = DATASET_DIR / "combined_test_scenarios.csv"
+# TRAIN_CSV = DATASET_DIR / "combined_train_scenarios.csv"
+# TEST_CSV = DATASET_DIR / "combined_test_scenarios.csv"
 
 # ============================================================
 # Select multiple benchmark CSV files
@@ -182,7 +182,8 @@ def keep_success_cases(csv_file):
         csv_file
     )
 
-    df = pd.read_csv(csv_file, dtype={"Ground Truth": str})
+    df = pd.read_csv(csv_file, dtype=str, keep_default_na=False)
+    df["Scenario #"] = df["Scenario #"].astype(int)
 
     # Get successful scenario IDs
     success_ids = successes["Scenario"]
@@ -258,6 +259,7 @@ for target_index, target in enumerate(CROSS_TARGET_NODES, start=2):
 # ============================================================
 # Combine all cross-target test datasets
 # ============================================================
+
 cross_target_dfs = []
 
 for target_index, target in enumerate(CROSS_TARGET_NODES, start=2):

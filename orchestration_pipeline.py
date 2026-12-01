@@ -212,7 +212,8 @@ def create_constrained_train(
 
     output_csv = f"constrained_train_{ratio}to1.csv"
 
-    df = pd.read_csv(train_csv)
+    df = pd.read_csv(train_csv, dtype=str)
+    df["Scenario #"] = df["Scenario #"].astype(int)
     df.columns = df.columns.str.strip()
 
     # Scenario IDs from the evaluation results
@@ -264,7 +265,8 @@ test_csv = TEST_CSV
 
 if SUBSET_ID is not None:
 
-    full_train_data = pd.read_csv(TRAIN_CSV)
+    full_train_data = pd.read_csv(TRAIN_CSV, dtype=str)
+    full_train_data["Scenario #"] = full_train_data["Scenario #"].astype(int)
 
     # EXACTLY reproduce Batch EM split
     full_train_data = full_train_data.sample(
@@ -677,6 +679,7 @@ final_output = compare_all_cpts(
     expected_changed_cpts=EXPECTED_CHANGED_CPTS,
     passed_bn=best_restart_bn,
 )
+
 print(final_output)
 
 gt_bn = normalize_bn(read_json(GROUND_TRUTH_BN_FILE))

@@ -1,137 +1,589 @@
 {
-    "bn_number": 3,
+    "bn_number": 0,
     "parameter_statistics": {
-        "LVEDVOLUME": [
+        "MINVOLSET": [
+            {
+                "column": 0,
+                "state": "LOW",
+                "argmax_probability": 0.05,
+                "failure_weight": 11,
+                "success_weight": 19
+            },
+            {
+                "column": 0,
+                "state": "NORMAL",
+                "argmax_probability": 0.9,
+                "failure_weight": 18,
+                "success_weight": 48
+            },
+            {
+                "column": 0,
+                "state": "HIGH",
+                "argmax_probability": 0.05,
+                "failure_weight": 12,
+                "success_weight": 22
+            }
+        ],
+        "VENTLUNG": [
+            {
+                "column": 4,
+                "state": "HIGH",
+                "argmax_probability": 0.01,
+                "failure_weight": 4,
+                "success_weight": 4
+            },
+            {
+                "column": 5,
+                "state": "HIGH",
+                "argmax_probability": 0.01,
+                "failure_weight": 3,
+                "success_weight": 12
+            },
+            {
+                "column": 7,
+                "state": "ZERO",
+                "argmax_probability": 0.01,
+                "failure_weight": 5,
+                "success_weight": 4
+            },
+            {
+                "column": 7,
+                "state": "LOW",
+                "argmax_probability": 0.97,
+                "failure_weight": 3,
+                "success_weight": 7
+            },
+            {
+                "column": 5,
+                "state": "LOW",
+                "argmax_probability": 0.03,
+                "failure_weight": 7,
+                "success_weight": 15
+            },
+            {
+                "column": 5,
+                "state": "ZERO",
+                "argmax_probability": 0.95,
+                "failure_weight": 4,
+                "success_weight": 13
+            },
+            {
+                "column": 4,
+                "state": "LOW",
+                "argmax_probability": 0.68,
+                "failure_weight": 2,
+                "success_weight": 6
+            },
+            {
+                "column": 4,
+                "state": "ZERO",
+                "argmax_probability": 0.3,
+                "failure_weight": 1,
+                "success_weight": 7
+            },
+            {
+                "column": 4,
+                "state": "NORMAL",
+                "argmax_probability": 0.01,
+                "failure_weight": 4,
+                "success_weight": 2
+            },
+            {
+                "column": 5,
+                "state": "NORMAL",
+                "argmax_probability": 0.01,
+                "failure_weight": 4,
+                "success_weight": 8
+            },
+            {
+                "column": 7,
+                "state": "HIGH",
+                "argmax_probability": 0.01,
+                "failure_weight": 2,
+                "success_weight": 4
+            },
+            {
+                "column": 7,
+                "state": "NORMAL",
+                "argmax_probability": 0.01,
+                "failure_weight": 2,
+                "success_weight": 7
+            }
+        ],
+        "BP": [
+            {
+                "column": 7,
+                "state": "HIGH",
+                "argmax_probability": 0.75,
+                "failure_weight": 23,
+                "success_weight": 0
+            },
+            {
+                "column": 2,
+                "state": "NORMAL",
+                "argmax_probability": 0.6,
+                "failure_weight": 13,
+                "success_weight": 0
+            },
+            {
+                "column": 5,
+                "state": "HIGH",
+                "argmax_probability": 0.55,
+                "failure_weight": 5,
+                "success_weight": 0
+            }
+        ],
+        "CO": [
+            {
+                "column": 7,
+                "state": "HIGH",
+                "argmax_probability": 0.75,
+                "failure_weight": 23,
+                "success_weight": 32
+            },
+            {
+                "column": 3,
+                "state": "LOW",
+                "argmax_probability": 0.75,
+                "failure_weight": 11,
+                "success_weight": 0
+            },
+            {
+                "column": 4,
+                "state": "NORMAL",
+                "argmax_probability": 0.75,
+                "failure_weight": 5,
+                "success_weight": 0
+            },
+            {
+                "column": 6,
+                "state": "LOW",
+                "argmax_probability": 0.6,
+                "failure_weight": 2,
+                "success_weight": 57
+            }
+        ],
+        "CATECHOL": [
+            {
+                "column": 52,
+                "state": "HIGH",
+                "argmax_probability": 0.99,
+                "failure_weight": 2,
+                "success_weight": 2
+            },
+            {
+                "column": 31,
+                "state": "HIGH",
+                "argmax_probability": 0.95,
+                "failure_weight": 2,
+                "success_weight": 2
+            },
+            {
+                "column": 28,
+                "state": "HIGH",
+                "argmax_probability": 0.95,
+                "failure_weight": 3,
+                "success_weight": 1
+            },
+            {
+                "column": 29,
+                "state": "NORMAL",
+                "argmax_probability": 0.7,
+                "failure_weight": 7,
+                "success_weight": 0
+            },
+            {
+                "column": 46,
+                "state": "HIGH",
+                "argmax_probability": 0.99,
+                "failure_weight": 4,
+                "success_weight": 7
+            },
+            {
+                "column": 17,
+                "state": "NORMAL",
+                "argmax_probability": 0.95,
+                "failure_weight": 1,
+                "success_weight": 0
+            },
+            {
+                "column": 11,
+                "state": "NORMAL",
+                "argmax_probability": 0.7,
+                "failure_weight": 5,
+                "success_weight": 0
+            },
+            {
+                "column": 35,
+                "state": "NORMAL",
+                "argmax_probability": 0.99,
+                "failure_weight": 2,
+                "success_weight": 0
+            },
+            {
+                "column": 49,
+                "state": "HIGH",
+                "argmax_probability": 0.99,
+                "failure_weight": 3,
+                "success_weight": 2
+            },
+            {
+                "column": 16,
+                "state": "HIGH",
+                "argmax_probability": 0.95,
+                "failure_weight": 3,
+                "success_weight": 1
+            },
+            {
+                "column": 13,
+                "state": "HIGH",
+                "argmax_probability": 0.95,
+                "failure_weight": 3,
+                "success_weight": 3
+            },
+            {
+                "column": 10,
+                "state": "HIGH",
+                "argmax_probability": 0.95,
+                "failure_weight": 2,
+                "success_weight": 3
+            },
+            {
+                "column": 34,
+                "state": "HIGH",
+                "argmax_probability": 0.95,
+                "failure_weight": 1,
+                "success_weight": 3
+            },
+            {
+                "column": 14,
+                "state": "NORMAL",
+                "argmax_probability": 0.95,
+                "failure_weight": 1,
+                "success_weight": 0
+            },
+            {
+                "column": 47,
+                "state": "HIGH",
+                "argmax_probability": 0.9,
+                "failure_weight": 2,
+                "success_weight": 2
+            }
+        ],
+        "STROKEVOLUME": [
+            {
+                "column": 3,
+                "state": "NORMAL",
+                "argmax_probability": 0.7,
+                "failure_weight": 28,
+                "success_weight": 32
+            },
+            {
+                "column": 2,
+                "state": "LOW",
+                "argmax_probability": 0.75,
+                "failure_weight": 7,
+                "success_weight": 24
+            },
+            {
+                "column": 0,
+                "state": "LOW",
+                "argmax_probability": 0.78,
+                "failure_weight": 6,
+                "success_weight": 16
+            }
+        ],
+        "LVFAILURE": [
+            {
+                "column": 0,
+                "state": "FALSE",
+                "argmax_probability": 0.95,
+                "failure_weight": 28,
+                "success_weight": 49
+            },
+            {
+                "column": 0,
+                "state": "TRUE",
+                "argmax_probability": 0.05,
+                "failure_weight": 13,
+                "success_weight": 40
+            }
+        ],
+        "VENTMACH": [
+            {
+                "column": 0,
+                "state": "LOW",
+                "argmax_probability": 0.93,
+                "failure_weight": 11,
+                "success_weight": 19
+            },
+            {
+                "column": 1,
+                "state": "NORMAL",
+                "argmax_probability": 0.93,
+                "failure_weight": 18,
+                "success_weight": 48
+            },
+            {
+                "column": 2,
+                "state": "HIGH",
+                "argmax_probability": 0.93,
+                "failure_weight": 12,
+                "success_weight": 22
+            }
+        ],
+        "SAO2": [
+            {
+                "column": 0,
+                "state": "HIGH",
+                "argmax_probability": 0.01,
+                "failure_weight": 5,
+                "success_weight": 17
+            },
+            {
+                "column": 0,
+                "state": "NORMAL",
+                "argmax_probability": 0.01,
+                "failure_weight": 7,
+                "success_weight": 15
+            },
+            {
+                "column": 0,
+                "state": "LOW",
+                "argmax_probability": 0.98,
+                "failure_weight": 17,
+                "success_weight": 29
+            },
+            {
+                "column": 4,
+                "state": "LOW",
+                "argmax_probability": 0.01,
+                "failure_weight": 6,
+                "success_weight": 8
+            },
+            {
+                "column": 4,
+                "state": "HIGH",
+                "argmax_probability": 0.98,
+                "failure_weight": 4,
+                "success_weight": 12
+            },
+            {
+                "column": 4,
+                "state": "NORMAL",
+                "argmax_probability": 0.01,
+                "failure_weight": 2,
+                "success_weight": 8
+            }
+        ],
+        "PVSAT": [
+            {
+                "column": 5,
+                "state": "LOW",
+                "argmax_probability": 0.95,
+                "failure_weight": 9,
+                "success_weight": 20
+            },
+            {
+                "column": 4,
+                "state": "LOW",
+                "argmax_probability": 0.99,
+                "failure_weight": 10,
+                "success_weight": 24
+            },
+            {
+                "column": 7,
+                "state": "HIGH",
+                "argmax_probability": 0.98,
+                "failure_weight": 12,
+                "success_weight": 28
+            },
+            {
+                "column": 6,
+                "state": "LOW",
+                "argmax_probability": 0.95,
+                "failure_weight": 10,
+                "success_weight": 17
+            }
+        ],
+        "VENTTUBE": [
+            {
+                "column": 5,
+                "state": "ZERO",
+                "argmax_probability": 0.97,
+                "failure_weight": 11,
+                "success_weight": 19
+            },
+            {
+                "column": 6,
+                "state": "LOW",
+                "argmax_probability": 0.97,
+                "failure_weight": 18,
+                "success_weight": 48
+            },
+            {
+                "column": 7,
+                "state": "HIGH",
+                "argmax_probability": 0.97,
+                "failure_weight": 12,
+                "success_weight": 22
+            }
+        ],
+        "HR": [
             {
                 "column": 1,
                 "state": "HIGH",
-                "argmax_probability": 0.89,
-                "failure_weight": 60,
-                "success_weight": 56
+                "argmax_probability": 0.9,
+                "failure_weight": 25,
+                "success_weight": 89
+            },
+            {
+                "column": 0,
+                "state": "NORMAL",
+                "argmax_probability": 0.9,
+                "failure_weight": 16,
+                "success_weight": 0
+            }
+        ],
+        "TPR": [
+            {
+                "column": 1,
+                "state": "NORMAL",
+                "argmax_probability": 0.4,
+                "failure_weight": 23,
+                "success_weight": 24
+            },
+            {
+                "column": 1,
+                "state": "HIGH",
+                "argmax_probability": 0.3,
+                "failure_weight": 18,
+                "success_weight": 8
+            }
+        ],
+        "ARTCO2": [
+            {
+                "column": 1,
+                "state": "HIGH",
+                "argmax_probability": 0.98,
+                "failure_weight": 4,
+                "success_weight": 11
+            },
+            {
+                "column": 1,
+                "state": "NORMAL",
+                "argmax_probability": 0.01,
+                "failure_weight": 3,
+                "success_weight": 3
+            },
+            {
+                "column": 0,
+                "state": "NORMAL",
+                "argmax_probability": 0.01,
+                "failure_weight": 4,
+                "success_weight": 5
+            },
+            {
+                "column": 3,
+                "state": "HIGH",
+                "argmax_probability": 0.01,
+                "failure_weight": 4,
+                "success_weight": 8
+            },
+            {
+                "column": 3,
+                "state": "LOW",
+                "argmax_probability": 0.9,
+                "failure_weight": 5,
+                "success_weight": 11
+            },
+            {
+                "column": 0,
+                "state": "LOW",
+                "argmax_probability": 0.01,
+                "failure_weight": 3,
+                "success_weight": 8
             },
             {
                 "column": 3,
                 "state": "NORMAL",
-                "argmax_probability": 0.9,
-                "failure_weight": 1,
-                "success_weight": 213
+                "argmax_probability": 0.09,
+                "failure_weight": 3,
+                "success_weight": 9
+            },
+            {
+                "column": 0,
+                "state": "HIGH",
+                "argmax_probability": 0.98,
+                "failure_weight": 3,
+                "success_weight": 11
+            },
+            {
+                "column": 1,
+                "state": "LOW",
+                "argmax_probability": 0.01,
+                "failure_weight": 2,
+                "success_weight": 6
+            },
+            {
+                "column": 2,
+                "state": "NORMAL",
+                "argmax_probability": 0.92,
+                "failure_weight": 5,
+                "success_weight": 7
+            },
+            {
+                "column": 2,
+                "state": "LOW",
+                "argmax_probability": 0.04,
+                "failure_weight": 5,
+                "success_weight": 6
             }
         ],
         "HYPOVOLEMIA": [
             {
                 "column": 0,
-                "state": "Hypovolemia",
-                "argmax_probability": 0.2,
-                "failure_weight": 60,
+                "state": "FALSE",
+                "argmax_probability": 0.8,
+                "failure_weight": 35,
                 "success_weight": 56
             },
             {
                 "column": 0,
-                "state": "No_Hypovolemia",
-                "argmax_probability": 0.8,
-                "failure_weight": 1,
-                "success_weight": 213
-            }
-        ],
-        "CVP": [
-            {
-                "column": 2,
-                "state": "NORMAL",
-                "argmax_probability": 0.08,
-                "failure_weight": 55,
-                "success_weight": 0
-            },
-            {
-                "column": 2,
-                "state": "LOW",
-                "argmax_probability": 0.01,
-                "failure_weight": 5,
-                "success_weight": 0
-            },
-            {
-                "column": 1,
-                "state": "HIGH",
-                "argmax_probability": 0.06,
-                "failure_weight": 1,
-                "success_weight": 10
-            }
-        ],
-        "BP": [
-            {
-                "column": 1,
-                "state": "NORMAL",
-                "argmax_probability": 0.01,
-                "failure_weight": 16,
-                "success_weight": 14
-            },
-            {
-                "column": 1,
-                "state": "LOW",
-                "argmax_probability": 0.98,
-                "failure_weight": 29,
-                "success_weight": 25
-            },
-            {
-                "column": 1,
-                "state": "HIGH",
-                "argmax_probability": 0.01,
-                "failure_weight": 15,
-                "success_weight": 17
-            },
-            {
-                "column": 7,
-                "state": "NORMAL",
+                "state": "TRUE",
                 "argmax_probability": 0.2,
-                "failure_weight": 1,
-                "success_weight": 75
+                "failure_weight": 6,
+                "success_weight": 33
             }
         ],
-        "STROKEVOLUME": [
-            {
-                "column": 1,
-                "state": "LOW",
-                "argmax_probability": 0.5,
-                "failure_weight": 60,
-                "success_weight": 56
-            },
+        "VENTALV": [
             {
                 "column": 3,
-                "state": "NORMAL",
-                "argmax_probability": 0.9,
-                "failure_weight": 1,
-                "success_weight": 213
-            }
-        ],
-        "PCWP": [
+                "state": "LOW",
+                "argmax_probability": 0.95,
+                "failure_weight": 9,
+                "success_weight": 20
+            },
             {
-                "column": 2,
-                "state": "HIGH",
-                "argmax_probability": 0.75,
-                "failure_weight": 60,
-                "success_weight": 56
+                "column": 0,
+                "state": "ZERO",
+                "argmax_probability": 0.97,
+                "failure_weight": 10,
+                "success_weight": 24
             },
             {
                 "column": 1,
-                "state": "NORMAL",
-                "argmax_probability": 0.75,
-                "failure_weight": 1,
-                "success_weight": 115
-            }
-        ],
-        "CO": [
-            {
-                "column": 6,
-                "state": "LOW",
-                "argmax_probability": 0.8,
-                "failure_weight": 60,
-                "success_weight": 56
+                "state": "HIGH",
+                "argmax_probability": 0.97,
+                "failure_weight": 12,
+                "success_weight": 28
             },
             {
-                "column": 7,
-                "state": "HIGH",
-                "argmax_probability": 0.95,
-                "failure_weight": 1,
-                "success_weight": 213
+                "column": 2,
+                "state": "NORMAL",
+                "argmax_probability": 0.97,
+                "failure_weight": 10,
+                "success_weight": 17
             }
         ]
     }

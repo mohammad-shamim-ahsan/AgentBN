@@ -1,6 +1,5 @@
 import pandas as pd
 import numpy as np
-import random
 
 pd.set_option('display.max_columns', None)
 pd.set_option('display.max_rows', None)
@@ -111,7 +110,6 @@ def run_evaluation(bn_json, dataset_file, target_node=TARGET_NODE):
         df = pd.read_csv(
             dataset_file,
             dtype=str,
-            keep_default_na=False
         )
 
         df["Scenario #"] = df["Scenario #"].astype(int)
@@ -120,7 +118,6 @@ def run_evaluation(bn_json, dataset_file, target_node=TARGET_NODE):
     df.columns = df.columns.str.strip()
 
     results = call_bn_inference(model, df, target_node=target_node)
-
     results_df = pd.DataFrame(results)
 
     successes = results_df[
@@ -191,17 +188,39 @@ def evaluate_cross_targets(bn_json, target_nodes, dataset_dir, suffix="", label=
     print(f"{label}Weighted cross-target accuracy: {weighted_accuracy * 100:.2f}%")
 
 
-def evaluate_primary_b(bn_json, primary_csv_b, label):
-    """Evaluate Experiment B primary target, including scenario counts."""
-    failures, successes, accuracy, results = run_evaluation(
-        bn_json,
-        primary_csv_b,
-        target_node=TARGET_NODE,
-    )
-    print(f"{label} primary-target accuracy (Experiment B): {accuracy * 100:.2f}%")
-    print(f"Total scenarios: {len(results)}")
-    print(f"Successful scenarios: {len(successes)}")
-    print(f"Failed scenarios: {len(failures)}")
+def evaluate_primary_b(bn_json, evidence_sets_b, dataset_dir, label):
+    """Evaluate the primary target across saved evidence configurations."""
+    accuracies = []
+    total_successes = 0
+    total_scenarios = 0
+
+    for record in evidence_sets_b:
+        csv_file = dataset_dir / record["csv_file"]
+        df = pd.read_csv(csv_file, dtype=str)
+        expected = {"Scenario #", "Ground Truth", *record["evidence_nodes"]}
+        if set(df.columns) != expected or len(df) != record["num_scenarios"] or df.empty:
+            raise ValueError(f"Experiment B dataset mismatch: {csv_file}")
+        df["Scenario #"] = df["Scenario #"].astype(int)
+        print(f"\n{label} - Evidence set {record['set_id']}")
+        print(f"Evidence nodes: {record['evidence_nodes']}")
+        failures, successes, accuracy, results = run_evaluation(
+            bn_json, df, target_node=TARGET_NODE
+        )
+        print(f"Total scenarios: {len(results)}")
+        print(f"Successful scenarios: {len(successes)}")
+        print(f"Failed scenarios: {len(failures)}")
+        accuracies.append(accuracy)
+        total_successes += len(successes)
+        total_scenarios += len(results)
+
+    print(f"\n{label} - Experiment B summary")
+    print(f"Number of evidence sets: {len(accuracies)}")
+    print(f"Total scenarios: {total_scenarios}")
+    print(f"Successful scenarios: {total_successes}")
+    print(f"Failed scenarios: {total_scenarios - total_successes}")
+    print(f"Macro accuracy: {np.mean(accuracies) * 100:.2f}%")
+    print(f"Standard deviation: {np.std(accuracies) * 100:.2f} percentage points")
+    print(f"Weighted accuracy: {total_successes / total_scenarios * 100:.2f}%")
 
 
 def evaluate_training_subsets(bn_json, train_subsets, learned_subset_id=None):
@@ -234,12 +253,11 @@ if __name__ == "__main__":
     print(f"BENCHMARK = {BENCHMARK!r}")
 
     DATASET_DIR = Path("datasets") / BENCHMARK
-    TRAIN_CSV = DATASET_DIR / "combined_train_scenarios.csv"
-    TEST_CSV = DATASET_DIR / "combined_test_scenarios.csv"
-    PRIMARY_CSV_B = DATASET_DIR / "combined_test_scenarios_exp_b.csv"
+    # TRAIN_CSV = DATASET_DIR / "combined_train_scenarios.csv"
+    # TEST_CSV = DATASET_DIR / "combined_test_scenarios.csv"
 
-    GT_BN_FILE = DATASET_DIR / "BN_gt.json"
-    FLAWED_BN_FILE = DATASET_DIR / "flawed_BN_0.json"
+    # GT_BN_FILE = DATASET_DIR / "BN_gt.json"
+    # FLAWED_BN_FILE = DATASET_DIR / "flawed_BN_0.json"
 
     # ------------------------------------------------------------
     # Prepare training subsets (must exactly match batch_em.py)
@@ -247,8 +265,8 @@ if __name__ == "__main__":
     full_train_data = pd.read_csv(
         TRAIN_CSV,
         dtype=str,
-        keep_default_na=False,
     )
+
     full_train_data["Scenario #"] = full_train_data["Scenario #"].astype(int)
     full_train_data = full_train_data.sample(
         frac=1,
@@ -257,23 +275,24 @@ if __name__ == "__main__":
     train_subsets = np.array_split(full_train_data, 4)
 
     # ------------------------------------------------------------
-    # Experiment B: reconstruct evidence and secondary targets
+    # Experiment B: load saved evidence configurations
     # ------------------------------------------------------------
-    RANDOM_SEED_B = 42
-    NUM_EVIDENCE_B = 7
-    ground_truth_bn = load_bn(GROUND_TRUTH_BN_FILE)
-    ALL_NODES = {node["name"] for node in ground_truth_bn["nodes"]}
-    CANDIDATE_EVIDENCE_NODES = sorted(ALL_NODES - {TARGET_NODE})
+    MANIFEST_B = DATASET_DIR / "evidence_sets_exp_b.json"
+    with MANIFEST_B.open("r", encoding="utf-8") as f:
+        manifest_b = json.load(f)
 
-    rng = random.Random(RANDOM_SEED_B)
-    EVIDENCE_NODES_B = sorted(
-        rng.sample(CANDIDATE_EVIDENCE_NODES, NUM_EVIDENCE_B)
-    )
-    CROSS_TARGET_NODES_B = sorted(
-        ALL_NODES - set(EVIDENCE_NODES_B) - {TARGET_NODE}
-    )
-    print(f"Experiment B evidence nodes: {EVIDENCE_NODES_B}")
-    print(f"Experiment B secondary targets: {CROSS_TARGET_NODES_B}")
+    if manifest_b["benchmark"] != BENCHMARK:
+        raise ValueError("Experiment B benchmark mismatch")
+    if manifest_b["target_node"] != TARGET_NODE:
+        raise ValueError("Experiment B target mismatch")
+    if manifest_b["num_evidence_nodes"] != len(EVIDENCE_NODES):
+        raise ValueError("Experiment B evidence size mismatch")
+    EVIDENCE_SETS_B = manifest_b["evidence_sets"]
+    if not EVIDENCE_SETS_B or len(EVIDENCE_SETS_B) != manifest_b["num_evidence_sets"]:
+        raise ValueError("Incomplete Experiment B evidence sets")
+    print(f"\nExperiment B: {len(EVIDENCE_SETS_B)} evidence sets")
+    for record in EVIDENCE_SETS_B:
+        print(f"Set {record['set_id']}: {record['evidence_nodes']} ({record['num_scenarios']} scenarios)")
 
     # # ------------------------------------------------------------
     # # Load AgentBN models once, indexed by learned subset
@@ -288,14 +307,9 @@ if __name__ == "__main__":
     #             # Keep first matching record, as in the original AgentBN loop.
     #             agentbn_by_subset.setdefault(record["subset_id"], record["bn"])
 
-    
     # ------------------------------------------------------------
     # Load sensitivity analysis models, indexed by learned subset
     # ------------------------------------------------------------
-    SENSITIVITY_BN_FILE = (
-        Path("baselines/results") / BENCHMARK / "sensitivity_analysis_bn.jsonl"
-    )
-
     sensitivity_by_subset = {}
     with open(SENSITIVITY_BN_FILE, "r", encoding="utf-8") as f:
         for line in f:
@@ -307,7 +321,6 @@ if __name__ == "__main__":
             sensitivity_by_subset[subset_id] = record["bn"]
 
     print("Loaded sensitivity subsets:", sorted(sensitivity_by_subset))
-
 
     # # ============================================================
     # # 1. BATCH EM: each independently learned BN
@@ -327,16 +340,11 @@ if __name__ == "__main__":
     #     evaluate_training_subsets(bn_json, train_subsets, learned_subset_id)
     #     evaluate_held_out(bn_json, TEST_CSV)
 
-    #     print("\nExperiment A: secondary targets")
-    #     evaluate_cross_targets(bn_json, CROSS_TARGET_NODES, DATASET_DIR)
+        # print("\nExperiment A: secondary targets")
+        # evaluate_cross_targets(bn_json, CROSS_TARGET_NODES, DATASET_DIR)
 
-    #     print("\nExperiment B: secondary targets")
-    #     evaluate_cross_targets(
-    #         bn_json, CROSS_TARGET_NODES_B, DATASET_DIR, suffix="_exp_b"
-    #     )
-
-    #     print("\nExperiment B: primary target")
-    #     evaluate_primary_b(bn_json, PRIMARY_CSV_B, "Batch EM")
+        # print("\nExperiment B: primary target across evidence sets")
+        # evaluate_primary_b(bn_json, EVIDENCE_SETS_B, DATASET_DIR, "Batch EM")
 
     # # ============================================================
     # # 2. ORIGINAL DEPLOYED BN
@@ -354,17 +362,35 @@ if __name__ == "__main__":
     #     flawed_bn_json, CROSS_TARGET_NODES, DATASET_DIR, label="Original BN "
     # )
 
-    # print("\nExperiment B: secondary targets")
-    # evaluate_cross_targets(
-    #     flawed_bn_json,
-    #     CROSS_TARGET_NODES_B,
-    #     DATASET_DIR,
-    #     suffix="_exp_b",
-    #     label="Original BN ",
-    # )
+    # print("\nExperiment B: primary target across evidence sets")
+    # evaluate_primary_b(flawed_bn_json, EVIDENCE_SETS_B, DATASET_DIR, "Original BN")
 
-    # print("\nExperiment B: primary target")
-    # evaluate_primary_b(flawed_bn_json, PRIMARY_CSV_B, "Original BN")
+    # ============================================================
+    # 4. SENSITIVITY ANALYSIS: each independently refined BN
+    # ============================================================
+    # for learned_subset_id in range(2, 5):
+    #     print("\n" + "=" * 60)
+    #     print(f"SENSITIVITY ANALYSIS BN LEARNED FROM SUBSET {learned_subset_id}")
+    #     print("=" * 60)
+
+    #     bn_json = sensitivity_by_subset.get(learned_subset_id)
+
+    #     if bn_json is None:
+    #         raise ValueError(
+    #             f"No sensitivity analysis BN found for "
+    #             f"subset_id={learned_subset_id}"
+    #         )
+
+    #     evaluate_training_subsets(bn_json, train_subsets, learned_subset_id)
+    #     evaluate_held_out(bn_json, TEST_CSV)
+
+    #     print("\nExperiment A: secondary targets")
+    #     evaluate_cross_targets(
+    #         bn_json, CROSS_TARGET_NODES, DATASET_DIR
+    #     )
+
+        # print("\nExperiment B: primary target across evidence sets")
+        # evaluate_primary_b(bn_json, EVIDENCE_SETS_B, DATASET_DIR, "Sensitivity Analysis")
 
     # # ============================================================
     # # 3. AGENTBN: each independently learned BN
@@ -386,43 +412,5 @@ if __name__ == "__main__":
     #     print("\nExperiment A: secondary targets")
     #     evaluate_cross_targets(bn_json, CROSS_TARGET_NODES, DATASET_DIR)
 
-    #     print("\nExperiment B: secondary targets")
-    #     evaluate_cross_targets(
-    #         bn_json, CROSS_TARGET_NODES_B, DATASET_DIR, suffix="_exp_b"
-    #     )
-
-    #     print("\nExperiment B: primary target")
-    #     evaluate_primary_b(bn_json, PRIMARY_CSV_B, "AgentBN")
-
-    
-    # ============================================================
-    # 4. SENSITIVITY ANALYSIS: each independently refined BN
-    # ============================================================
-    for learned_subset_id in range(2, 5):
-        print("\n" + "=" * 60)
-        print(f"SENSITIVITY ANALYSIS BN LEARNED FROM SUBSET {learned_subset_id}")
-        print("=" * 60)
-
-        bn_json = sensitivity_by_subset.get(learned_subset_id)
-
-        if bn_json is None:
-            raise ValueError(
-                f"No sensitivity analysis BN found for "
-                f"subset_id={learned_subset_id}"
-            )
-
-        evaluate_training_subsets(bn_json, train_subsets, learned_subset_id)
-        evaluate_held_out(bn_json, TEST_CSV)
-
-        print("\nExperiment A: secondary targets")
-        evaluate_cross_targets(
-            bn_json, CROSS_TARGET_NODES, DATASET_DIR
-        )
-
-        print("\nExperiment B: secondary targets")
-        evaluate_cross_targets(
-            bn_json, CROSS_TARGET_NODES_B, DATASET_DIR, suffix="_exp_b"
-        )
-
-        print("\nExperiment B: primary target")
-        evaluate_primary_b(bn_json, PRIMARY_CSV_B, "Sensitivity Analysis")
+    #     print("\nExperiment B: primary target across evidence sets")
+    #     evaluate_primary_b(bn_json, EVIDENCE_SETS_B, DATASET_DIR, "AgentBN")

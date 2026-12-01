@@ -14,15 +14,15 @@ from config.settings import *
 from itertools import product
 import copy
 
+
 DATA_DIR = Path('datasets') / BENCHMARK
 BN_FILE = Path(FLAWED_BN_FILE)
 SCENARIOS_FILE = Path(TRAIN_CSV)
 OUTPUT_FILE = SENSITIVITY_BN_FILE
-QUERY_STATE = STATE_MAPPING.get(TARGET_NODE, {}).get("TRUE", "TRUE")
 NUM_SUBSETS = 4
 SENSITIVITY_FRACTION = 0.25  # Sample from each learning subset; retain all cases for learning.
 SPLIT_SEED = 42
-DELTA = 0.2
+DELTA = 0.1
 K = 2  # Maximum number of distinct CPTs allowed to be refined
 MAX_ITERATIONS = None  # None means stop only when no new parameters qualify.
 PRIOR_PSEUDOCOUNT = 1.0  # Uniform Dirichlet baseline, plus prior-data counts.
@@ -92,7 +92,7 @@ def three_point_sensitivity(model, node, column, state_index, evidence):
         print(f"Evidence: {evidence}", flush=True)
         return float('nan')
 
-    if max(p) - min(p) < np.finfo(float).eps:
+    if max(p) - min(p) <= np.finfo(float).eps:
         return 0.0
     
     # From p(t) = (alpha*t + beta)/(gamma*t + 1):
@@ -391,6 +391,20 @@ def main():
                 break
             
             importance = calculate_importance(model, scenarios)
+
+            # Print top 10 CPTs by maximum parameter importance.
+            cpt_importance = (
+                importance
+                .groupby('node')['importance']
+                .max()
+                .sort_values(ascending=False)
+            )
+
+            print(f'\nTop 10 CPT importance scores (Subset {subset_id}):')
+            print(cpt_importance.head(10).to_string())
+
+            print(f'\nCurrent DELTA: {DELTA}')
+            print(f'CPTs exceeding DELTA: {(cpt_importance > DELTA).sum()}')
 
             # Select parameters exceeding the importance threshold.
             eligible = importance[importance['importance'] > DELTA]

@@ -35,6 +35,8 @@ TRAIN_CSV = DATASET_DIR / "combined_train_scenarios.csv"
 
 TEST_CSV = DATASET_DIR / "combined_test_scenarios.csv"
 
+GENERATION_CSV = DATASET_DIR / "generation_scenarios.csv"
+
 
 # ======================================================
 # PROMPTS
@@ -114,10 +116,6 @@ elif BENCHMARK == "alarm":
 
 BENCHMARK_STATE_MAPPINGS = {
     "alarm": {
-        "HYPOVOLEMIA": {
-            "TRUE": "Hypovolemia",
-            "FALSE": "No_Hypovolemia"
-        }
     }
 }
 
@@ -130,6 +128,8 @@ STATE_MAPPING = BENCHMARK_STATE_MAPPINGS.get(BENCHMARK, {})
 
 if BENCHMARK == "der":
     TARGET_NODE = "Root_Causes"
+
+    NUM_CPTS_TO_REFINE = 2
 
     EVIDENCE_NODES = {
         "GPTN_1",
@@ -147,16 +147,6 @@ if BENCHMARK == "der":
         "LPTN_1_x",
     }
 
-    TARGET_NODES_FOR_VALIDATION = {
-        "Network_Manipulation",
-        "Physical_Anomaly",
-        "Program_Anomaly",
-        "Execution_Integrity",
-        "Deviation_in_Response",
-        "Deviation_in_Dispatch",
-        "Root_Causes",
-    }
-
     EXPECTED_CHANGED_CPTS = {
         "Execution_Integrity",
         "Root_Causes",
@@ -164,6 +154,8 @@ if BENCHMARK == "der":
 
 elif BENCHMARK == "lung_cancer":
     TARGET_NODE = "either"
+
+    NUM_CPTS_TO_REFINE = 1
     
     EVIDENCE_NODES = {
         "asia",
@@ -172,67 +164,31 @@ elif BENCHMARK == "lung_cancer":
         "dysp",
     }
 
-    TARGET_NODES_FOR_VALIDATION = {
-        "tub",
-        "lung",
-        "bronc",
-        "either",
-    }
-
     EXPECTED_CHANGED_CPTS = {
         "xray"
     }
 
 elif BENCHMARK == "alarm":
-    TARGET_NODE = "HYPOVOLEMIA"
+    TARGET_NODE = "BP"
+
+    NUM_CPTS_TO_REFINE = 2
+
+    QUERY_STATE = "LOW"
 
     EVIDENCE_NODES = {
-        "BP",
-        "HRBP",
-        "HREKG",
-        "HRSAT",
-        "EXPCO2",
-        "CVP",
-        "PCWP",
-    }
-
-    TARGET_NODES_FOR_VALIDATION = {
-        "HISTORY",
         "HYPOVOLEMIA",
-        "LVEDVOLUME",
         "LVFAILURE",
-        "STROKEVOLUME",
-        "ERRLOWOUTPUT",
-        "ERRCAUTER",
-        "INSUFFANESTH",
-        "ANAPHYLAXIS",
-        "TPR",
-        "KINKEDTUBE",
-        "MINVOL",
-        "FIO2",
-        "PVSAT",
-        "SAO2",
-        "PAP",
-        "PULMEMBOLUS",
-        "SHUNT",
-        "INTUBATION",
-        "PRESS",
-        "DISCONNECT",
-        "MINVOLSET",
-        "VENTMACH",
-        "VENTTUBE",
         "VENTLUNG",
-        "VENTALV",
+        "MINVOLSET",
+        "SAO2",
         "ARTCO2",
-        "CATECHOL",
-        "HR",
-        "CO",
+        "TPR",
     }
 
     if FLAWED_BN_FILE.name == "flawed_BN_0.json":
         EXPECTED_CHANGED_CPTS = {
-            "PCWP",
-            "VENTLUNG",
+            "CO",
+            "STROKEVOLUME",
         }
 
         # EXPECTED_CHANGED_CPTS = {
@@ -265,22 +221,8 @@ print(f"Number of cross-target nodes: {len(CROSS_TARGET_NODES)}")
 # EVALUATION HYPERPARAMTERS
 # ======================================================
 
-if BENCHMARK == "der":
-    NUM_CPTS_TO_REFINE = 2
-
-elif BENCHMARK == "lung_cancer":
-    NUM_CPTS_TO_REFINE = 1
-
-elif BENCHMARK == "alarm":
-    NUM_CPTS_TO_REFINE = 2
-
-else:
-    raise ValueError(f"Unknown benchmark: {BENCHMARK}")
-
-
 MIN_CONFIDENCE = 0.50
 MIN_MARGIN = 0.20
-
 TARGET_ACCURACY = 0.99
 
 

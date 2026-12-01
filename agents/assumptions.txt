@@ -13,18 +13,20 @@
 #    non-evidence nodes, or the target node.
 #
 # 4. Flawed CPTs responsible for the observed inference
-#    failures are assumed to lie on relevant
-#    evidence-to-target paths. The current pipeline does not
-#    consider flawed CPTs in off-path nodes that do not lie
-#    on any relevant evidence-to-target path.
+#    failures are assumed to lie on directed paths between
+#    the target node and evidence nodes, in either direction.
+#    The current pipeline does not consider CPT refinement
+#    for nodes outside these directed paths.
 #
 # 5. The pipeline supports both predictive and diagnostic
 #    reasoning, including cases where evidence is upstream
 #    or downstream of the target in the BN.
 #
-# 6. Each evaluation run uses a designated target variable,
-#    and the required scenario evidence is available for
-#    inference.
+# 6. Each evaluation run uses a designated target variable.
+#    Each evidence node must be connected to the target
+#    node through at least one directed path, in either
+#    direction. The required scenario evidence is available
+#    for inference.
 #
 # 7. A ground-truth/reference BN is available in the
 #    benchmarks for measuring parameter-recovery quality;

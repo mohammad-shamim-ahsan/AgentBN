@@ -3,58 +3,654 @@
         {
             "path_id": "P1",
             "path": [
-                "HYPOVOLEMIA",
-                "STROKEVOLUME",
+                "ARTCO2",
+                "CATECHOL",
+                "HR",
                 "CO",
                 "BP"
             ],
-            "path_assessment": "uncertain",
-            "parameter_assessments": [],
-            "path_summary": "The activated parameters on this hemodynamic path are frequently seen in both failures and successes, so the evidence does not clearly isolate a faulty CPT on the path. The repeated failures may reflect interaction of otherwise plausible low-volume/low-output states rather than a clearly problematic local parameter."
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "CATECHOL",
+                    "column": 29,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.7,
+                    "failure_weight": 7,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This column corresponds to ARTCO2=NORMAL, INSUFFANESTH=FALSE, SAO2=NORMAL, TPR=HIGH, where a normal catecholamine level may be semantically questionable because elevated peripheral resistance can reflect sympathetic activation. Its activation only in failures strengthens concern that this CPT entry may contribute along the ARTCO2\u2192CATECHOL\u2192HR\u2192CO\u2192BP path."
+                },
+                {
+                    "cpt": "HR",
+                    "column": 0,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.9,
+                    "failure_weight": 16,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This entry maps CATECHOL=NORMAL to HR=NORMAL, which is locally plausible, but repeated failure-only activation suggests it may suppress downstream variation in CO and BP when this path is active. Because HR is a direct mediator from catecholamines to hemodynamics, this parameter is a plausible contributor rather than a mere downstream reflection."
+                },
+                {
+                    "cpt": "CO",
+                    "column": 4,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "This column corresponds to HR=NORMAL and STROKEVOLUME=NORMAL, giving CO=NORMAL, which is semantically reasonable. However, its failure-only activation means it could still participate in repeated errors on this path, though the evidence is weaker because the local CPT meaning itself is not obviously problematic."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 7,
+                    "state": "HIGH",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 23,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This entry corresponds to CO=HIGH and TPR=NORMAL, producing BP=HIGH, which is physiologically plausible but strongly associated with failures and never with successes. Since BP is the target and this parameter directly determines the final prediction on the path, it is a plausible contributor to repeated incorrect inferences."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 5,
+                    "state": "HIGH",
+                    "argmax_probability": 0.55,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "This column corresponds to CO=NORMAL and TPR=HIGH, where BP=HIGH is plausible but not overwhelming. The failure-only association makes it worth flagging, though the local semantics do not clearly indicate a faulty parameter."
+                }
+            ],
+            "path_summary": "This path contains several failure-associated hemodynamic parameters, especially at CATECHOL, HR, and BP. The strongest concerns are entries that repeatedly drive normal catecholamine/heart-rate or high blood pressure outcomes in failure cases."
         },
         {
             "path_id": "P2",
             "path": [
                 "HYPOVOLEMIA",
-                "LVEDVOLUME",
-                "CVP"
+                "STROKEVOLUME",
+                "CO",
+                "BP"
             ],
             "path_assessment": "suspicious",
             "parameter_assessments": [
                 {
-                    "cpt": "CVP",
-                    "column": 2,
-                    "state": "NORMAL",
-                    "argmax_probability": 0.08,
-                    "failure_weight": 55,
+                    "cpt": "CO",
+                    "column": 3,
+                    "state": "LOW",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 11,
                     "success_weight": 0,
                     "assessment": "suspicious",
-                    "justification": "This column corresponds to LVEDVOLUME=HIGH, where CVP should usually be HIGH rather than NORMAL; repeated activation only in failures makes the non-dominant NORMAL outcome a plausible contributor. Along the HYPOVOLEMIA\u2192LVEDVOLUME\u2192CVP path, this weakens the expected filling-pressure signal and is not well explained by upstream semantics alone."
+                    "justification": "This column corresponds to HR=NORMAL and STROKEVOLUME=LOW, producing CO=LOW, which is physiologically coherent for hypovolemia-related low output. Its exclusive activation in failures suggests this direct mapping into low cardiac output may be contributing to repeated downstream BP errors on this path."
                 },
                 {
-                    "cpt": "CVP",
+                    "cpt": "BP",
                     "column": 2,
-                    "state": "LOW",
-                    "argmax_probability": 0.01,
-                    "failure_weight": 5,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.6,
+                    "failure_weight": 13,
                     "success_weight": 0,
-                    "assessment": "uncertain",
-                    "justification": "This also corresponds to LVEDVOLUME=HIGH, and LOW CVP is semantically discordant with high filling volume, but the activation count is much smaller. It is failure-specific, yet the evidence is limited enough that it is only a plausible secondary contributor."
+                    "assessment": "suspicious",
+                    "justification": "This entry corresponds to CO=LOW and TPR=HIGH, yielding BP=NORMAL. While compensatory vasoconstriction can preserve pressure, assigning normal BP as the argmax under low CO is a plausible source of error when hypovolemia should still manifest as hypotension in repeated failure cases."
                 }
             ],
-            "path_summary": "This path is suspicious because failure cases repeatedly activate CVP outcomes that are hard to reconcile with LVEDVOLUME=HIGH and are not seen in successes. The concern is localized mainly at the LVEDVOLUME\u2192CVP mapping rather than at the upstream prior or LVEDVOLUME CPT."
+            "path_summary": "The hypovolemia path is suspicious mainly at the CO\u2192BP segment. The low-stroke-volume to low-CO mapping is plausible, but the final BP response under low CO and high TPR appears repeatedly implicated in failures."
         },
         {
             "path_id": "P3",
             "path": [
-                "HYPOVOLEMIA",
-                "LVEDVOLUME",
-                "PCWP"
+                "LVFAILURE",
+                "STROKEVOLUME",
+                "CO",
+                "BP"
             ],
-            "path_assessment": "uncertain",
-            "parameter_assessments": [],
-            "path_summary": "The activated PCWP and LVEDVOLUME parameters are common in both failures and successes and are broadly compatible with the path semantics. The available evidence does not clearly indicate that this path contains a distinct local CPT contributor to the repeated errors."
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "CO",
+                    "column": 3,
+                    "state": "LOW",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 11,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This parameter again maps HR=NORMAL and STROKEVOLUME=LOW to CO=LOW, a key hemodynamic step on the LVFAILURE path. Although locally sensible, its repeated failure-only activation indicates it may be part of the mechanism producing incorrect BP predictions."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 2,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.6,
+                    "failure_weight": 13,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "For CO=LOW and TPR=HIGH, predicting BP=NORMAL may be too pressure-preserving in some left-ventricular-failure scenarios. The strong failure-only association makes this a plausible contributor on the LVFAILURE\u2192STROKEVOLUME\u2192CO\u2192BP path."
+                }
+            ],
+            "path_summary": "As with the hypovolemia path, concern is concentrated in the downstream hemodynamic mapping from CO to BP. The path appears suspicious because preserved BP under low CO is repeatedly associated with failures."
+        },
+        {
+            "path_id": "P4",
+            "path": [
+                "MINVOLSET",
+                "VENTMACH",
+                "VENTTUBE",
+                "VENTLUNG",
+                "VENTALV",
+                "PVSAT",
+                "SAO2",
+                "CATECHOL",
+                "HR",
+                "CO",
+                "BP"
+            ],
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "VENTLUNG",
+                    "column": 4,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.01,
+                    "failure_weight": 4,
+                    "success_weight": 2,
+                    "assessment": "uncertain",
+                    "justification": "Column 4 corresponds to INTUBATION=NORMAL, KINKEDTUBE=FALSE, VENTTUBE=ZERO, where VENTLUNG=NORMAL is semantically implausible because no tube ventilation should not yield normal lung ventilation. The low probability limits its influence, but its activation pattern makes it a plausible anomalous contributor on the ventilatory path."
+                },
+                {
+                    "cpt": "SAO2",
+                    "column": 4,
+                    "state": "LOW",
+                    "argmax_probability": 0.01,
+                    "failure_weight": 6,
+                    "success_weight": 8,
+                    "assessment": "uncertain",
+                    "justification": "This column corresponds to PVSAT=HIGH and SHUNT=NORMAL, where SAO2=LOW is physiologically inconsistent with expected oxygenation. Because the probability is very small and it appears in both failures and successes, the evidence is mixed, but the local semantics are questionable."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 29,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.7,
+                    "failure_weight": 7,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "Along this respiratory-to-hemodynamic path, this entry can damp catecholamine response despite normal oxygenation and high TPR. Its failure-only activation suggests it may blunt downstream HR/CO/BP effects in cases where ventilatory abnormalities should propagate more strongly."
+                },
+                {
+                    "cpt": "HR",
+                    "column": 0,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.9,
+                    "failure_weight": 16,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "When CATECHOL=NORMAL, this parameter strongly favors HR=NORMAL. On a path where respiratory disturbances should influence hemodynamics through catecholamines, repeated failure-only activation suggests this mapping may help lock in nonresponsive downstream predictions."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 7,
+                    "state": "HIGH",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 23,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This direct target CPT entry repeatedly produces BP=HIGH from CO=HIGH and TPR=NORMAL and is seen only in failures. Even though locally plausible, it is a strong candidate contributor because it is the final step of the path and highly failure-associated."
+                }
+            ],
+            "path_summary": "This long ventilatory path shows possible issues both in respiratory propagation and in the final hemodynamic response. The most notable concerns are anomalous VENTLUNG/SAO2 entries and repeated failure-only activation of downstream CATECHOL, HR, and BP parameters."
+        },
+        {
+            "path_id": "P5",
+            "path": [
+                "MINVOLSET",
+                "VENTMACH",
+                "VENTTUBE",
+                "VENTLUNG",
+                "VENTALV",
+                "ARTCO2",
+                "CATECHOL",
+                "HR",
+                "CO",
+                "BP"
+            ],
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "VENTLUNG",
+                    "column": 4,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.01,
+                    "failure_weight": 4,
+                    "success_weight": 2,
+                    "assessment": "uncertain",
+                    "justification": "For INTUBATION=NORMAL, KINKEDTUBE=FALSE, and VENTTUBE=ZERO, assigning any support to VENTLUNG=NORMAL is semantically questionable. Although not the dominant outcome, this entry is inconsistent with the path's ventilation logic and may contribute in some failures."
+                },
+                {
+                    "cpt": "ARTCO2",
+                    "column": 1,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.01,
+                    "failure_weight": 3,
+                    "success_weight": 3,
+                    "assessment": "uncertain",
+                    "justification": "This column corresponds to VENTALV=LOW, where ARTCO2=NORMAL is physiologically less expected than elevated CO2. The balanced failure/success counts weaken the case, but the local semantics make it worth flagging on this path."
+                },
+                {
+                    "cpt": "ARTCO2",
+                    "column": 0,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.01,
+                    "failure_weight": 4,
+                    "success_weight": 5,
+                    "assessment": "uncertain",
+                    "justification": "For VENTALV=ZERO, ARTCO2=NORMAL is also semantically doubtful because absent alveolar ventilation should usually raise CO2. The statistical evidence is mixed, so this is uncertain rather than clearly suspicious."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 11,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.7,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "Column 11 corresponds to ARTCO2=LOW, INSUFFANESTH=FALSE, SAO2=LOW, TPR=HIGH, where maintaining normal catecholamines may be questionable given hypoxemic stress and elevated resistance. Its failure-only activation suggests it may attenuate the expected downstream cardiovascular response."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 35,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.99,
+                    "failure_weight": 2,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "This entry strongly favors normal catecholamines for ARTCO2=NORMAL, INSUFFANESTH=FALSE, SAO2=HIGH, TPR=HIGH. While not obviously wrong locally, the near-deterministic normal response under high TPR and failure-only activation makes it a plausible but weakly supported contributor."
+                },
+                {
+                    "cpt": "HR",
+                    "column": 0,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.9,
+                    "failure_weight": 16,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This parameter strongly transmits CATECHOL=NORMAL into HR=NORMAL. On a path where CO2 disturbances should influence hemodynamics, repeated failure-only activation suggests it may help prevent the model from expressing an appropriate heart-rate response."
+                },
+                {
+                    "cpt": "CO",
+                    "column": 4,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "For HR=NORMAL and STROKEVOLUME=NORMAL, CO=NORMAL is locally sensible. It is flagged only because it appears exclusively in failures on this path, not because the CPT meaning is clearly problematic."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 7,
+                    "state": "HIGH",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 23,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This final BP mapping is repeatedly failure-associated and directly determines the target outcome. Even though CO=HIGH with TPR=NORMAL can plausibly yield high BP, the exclusive failure association makes it a plausible contributor on this path."
+                }
+            ],
+            "path_summary": "This respiratory-CO2 path is suspicious because several entries may weaken propagation from ventilatory impairment to catecholamine and hemodynamic response. The main concerns are questionable ARTCO2/CATECHOL behavior and the repeatedly failure-associated downstream HR and BP mappings."
+        },
+        {
+            "path_id": "P6",
+            "path": [
+                "SAO2",
+                "CATECHOL",
+                "HR",
+                "CO",
+                "BP"
+            ],
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "CATECHOL",
+                    "column": 29,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.7,
+                    "failure_weight": 7,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This entry allows normal catecholamines under ARTCO2=NORMAL, INSUFFANESTH=FALSE, SAO2=NORMAL, TPR=HIGH. On the SAO2-driven path, such a normal catecholamine response may underreact to the broader hemodynamic context, and its failure-only activation is notable."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 17,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.95,
+                    "failure_weight": 1,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "This column corresponds to ARTCO2=LOW, INSUFFANESTH=FALSE, SAO2=HIGH, TPR=HIGH, with a strong preference for normal catecholamines. The local semantics are not clearly wrong, but the combination of high oxygenation and high resistance with near-deterministic normal catecholamines could still be relevant on this path."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 14,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.95,
+                    "failure_weight": 1,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "This entry corresponds to ARTCO2=LOW, INSUFFANESTH=TRUE, SAO2=NORMAL, TPR=HIGH. Given insufficient anesthesia and high resistance, a strong normal catecholamine preference is somewhat questionable, but the statistical support is minimal."
+                },
+                {
+                    "cpt": "HR",
+                    "column": 0,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.9,
+                    "failure_weight": 16,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This parameter strongly maps normal catecholamines to normal heart rate and appears only in failures. Because HR is the immediate downstream mediator from oxygenation-related catecholamine effects to CO and BP, it is a plausible contributor."
+                },
+                {
+                    "cpt": "CO",
+                    "column": 4,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "This entry is locally reasonable for HR=NORMAL and STROKEVOLUME=NORMAL. It is included only because of failure-only activation, not because the CPT semantics themselves are clearly problematic."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 7,
+                    "state": "HIGH",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 23,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This target CPT entry is repeatedly activated in failures and directly controls the final BP prediction. Its local plausibility does not offset the strong statistical association with incorrect outcomes."
+                }
+            ],
+            "path_summary": "The SAO2 path is suspicious mainly because downstream catecholamine, heart-rate, and blood-pressure mappings repeatedly appear in failures. The evidence points more to attenuated physiological response propagation than to SAO2 itself."
+        },
+        {
+            "path_id": "P7",
+            "path": [
+                "TPR",
+                "BP"
+            ],
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "BP",
+                    "column": 7,
+                    "state": "HIGH",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 23,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This entry corresponds to CO=HIGH and TPR=NORMAL, producing BP=HIGH. Even on the short TPR\u2192BP path, it is relevant because BP integrates TPR with CO, and this parameter is strongly and exclusively associated with failures."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 2,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.6,
+                    "failure_weight": 13,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "For CO=LOW and TPR=HIGH, predicting BP=NORMAL may overstate compensation by resistance. Its repeated failure-only activation makes it a plausible contributor to incorrect BP predictions on TPR-related cases."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 5,
+                    "state": "HIGH",
+                    "argmax_probability": 0.55,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "This column maps CO=NORMAL and TPR=HIGH to BP=HIGH, which is physiologically plausible. The failure-only association warrants attention, but the local semantics do not clearly indicate a problematic parameter."
+                }
+            ],
+            "path_summary": "The direct TPR\u2192BP path is suspicious because several BP entries involving elevated resistance are activated only in failures. The main concern is how strongly BP is preserved or elevated under different CO conditions."
+        },
+        {
+            "path_id": "P8",
+            "path": [
+                "TPR",
+                "CATECHOL",
+                "HR",
+                "CO",
+                "BP"
+            ],
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "CATECHOL",
+                    "column": 29,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.7,
+                    "failure_weight": 7,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This parameter yields normal catecholamines when TPR=HIGH with otherwise non-alarming ARTCO2/SAO2/anesthesia conditions. Because TPR is itself on this path, a normal catecholamine response under high resistance may be part of the repeated failure pattern."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 11,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.7,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This entry also keeps catecholamines normal despite TPR=HIGH and SAO2=LOW. On the TPR\u2192CATECHOL\u2192HR\u2192CO\u2192BP path, that may damp expected sympathetic response, and its failure-only activation supports concern."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 35,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.99,
+                    "failure_weight": 2,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "Near-deterministic normal catecholamines under TPR=HIGH may be somewhat rigid, but the supporting statistics are sparse. It is a plausible but weakly evidenced contributor."
+                },
+                {
+                    "cpt": "HR",
+                    "column": 0,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.9,
+                    "failure_weight": 16,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This entry strongly propagates normal catecholamines into normal HR and appears only in failures. Since HR is the key mediator from catecholamines to CO, it is a plausible contributor on this path."
+                },
+                {
+                    "cpt": "CO",
+                    "column": 4,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "The mapping HR=NORMAL and STROKEVOLUME=NORMAL to CO=NORMAL is locally appropriate. Its relevance here comes from failure-only association rather than a clear semantic inconsistency."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 7,
+                    "state": "HIGH",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 23,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This final BP entry is repeatedly implicated in failures and directly determines the target. It remains a plausible contributor on the TPR-mediated path despite being physiologically plausible in isolation."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 5,
+                    "state": "HIGH",
+                    "argmax_probability": 0.55,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "For CO=NORMAL and TPR=HIGH, BP=HIGH is plausible, but the moderate probability and failure-only activation make it only an uncertain concern. The local semantics alone do not clearly indicate a defect."
+                }
+            ],
+            "path_summary": "This TPR-mediated path is suspicious because several CATECHOL and downstream hemodynamic entries may underexpress or rigidly channel the sympathetic response. BP entries involving elevated pressure outcomes are also repeatedly failure-associated."
+        },
+        {
+            "path_id": "P9",
+            "path": [
+                "VENTLUNG",
+                "VENTALV",
+                "PVSAT",
+                "SAO2",
+                "CATECHOL",
+                "HR",
+                "CO",
+                "BP"
+            ],
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "SAO2",
+                    "column": 4,
+                    "state": "LOW",
+                    "argmax_probability": 0.01,
+                    "failure_weight": 6,
+                    "success_weight": 8,
+                    "assessment": "uncertain",
+                    "justification": "This entry corresponds to PVSAT=HIGH and SHUNT=NORMAL, where SAO2=LOW is locally implausible. Because it occurs in both failures and successes, the evidence is mixed, but the semantics make it worth flagging on this path."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 29,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.7,
+                    "failure_weight": 7,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "On the oxygenation branch, this entry can maintain normal catecholamines despite high TPR and otherwise stable gases. Its failure-only activation suggests it may weaken propagation from respiratory status to cardiovascular response."
+                },
+                {
+                    "cpt": "HR",
+                    "column": 0,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.9,
+                    "failure_weight": 16,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This parameter strongly favors HR=NORMAL when catecholamines are normal and is activated only in failures. It is a plausible contributor because it directly mediates the respiratory-to-hemodynamic effect on this path."
+                },
+                {
+                    "cpt": "CO",
+                    "column": 4,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "This CO entry is locally reasonable for normal HR and stroke volume. It is flagged only due to failure-only association, so evidence against it is limited."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 7,
+                    "state": "HIGH",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 23,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This final BP mapping is highly failure-associated and directly controls the target prediction. It is therefore a plausible contributor on this path even though the local physiology is not inherently unreasonable."
+                }
+            ],
+            "path_summary": "The VENTLUNG\u2192oxygenation\u2192hemodynamic path is suspicious mainly in its downstream response stages. A questionable SAO2 entry exists, but the stronger repeated failure pattern is at CATECHOL, HR, and BP."
+        },
+        {
+            "path_id": "P10",
+            "path": [
+                "VENTLUNG",
+                "VENTALV",
+                "ARTCO2",
+                "CATECHOL",
+                "HR",
+                "CO",
+                "BP"
+            ],
+            "path_assessment": "suspicious",
+            "parameter_assessments": [
+                {
+                    "cpt": "ARTCO2",
+                    "column": 1,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.01,
+                    "failure_weight": 3,
+                    "success_weight": 3,
+                    "assessment": "uncertain",
+                    "justification": "For VENTALV=LOW, ARTCO2=NORMAL is less expected than elevated CO2, so the local semantics are somewhat questionable. Balanced failure and success counts prevent stronger suspicion."
+                },
+                {
+                    "cpt": "ARTCO2",
+                    "column": 0,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.01,
+                    "failure_weight": 4,
+                    "success_weight": 5,
+                    "assessment": "uncertain",
+                    "justification": "For VENTALV=ZERO, ARTCO2=NORMAL is also physiologically doubtful. However, because it appears in both failures and successes, the evidence is insufficient to call it clearly suspicious."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 11,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.7,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This entry keeps catecholamines normal under ARTCO2=LOW, SAO2=LOW, and TPR=HIGH, which may understate stress response on the CO2 branch. Its exclusive activation in failures supports concern."
+                },
+                {
+                    "cpt": "CATECHOL",
+                    "column": 35,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.99,
+                    "failure_weight": 2,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "This near-deterministic normal catecholamine response under TPR=HIGH is somewhat rigid, but the evidence is sparse. It is a plausible but weakly supported contributor."
+                },
+                {
+                    "cpt": "HR",
+                    "column": 0,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.9,
+                    "failure_weight": 16,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This parameter strongly maps normal catecholamines to normal HR and appears only in failures. On a path where CO2 abnormalities should affect hemodynamics, it is a plausible contributor to muted downstream response."
+                },
+                {
+                    "cpt": "CO",
+                    "column": 4,
+                    "state": "NORMAL",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "assessment": "uncertain",
+                    "justification": "The local mapping to normal CO is reasonable for normal HR and stroke volume. Its inclusion reflects failure-only association rather than a clear semantic problem."
+                },
+                {
+                    "cpt": "BP",
+                    "column": 7,
+                    "state": "HIGH",
+                    "argmax_probability": 0.75,
+                    "failure_weight": 23,
+                    "success_weight": 0,
+                    "assessment": "suspicious",
+                    "justification": "This final BP entry is repeatedly activated in failures and directly determines the target outcome. That makes it a plausible contributor on the VENTLUNG\u2192ARTCO2 branch."
+                }
+            ],
+            "path_summary": "This CO2-mediated ventilatory path is suspicious because several downstream response parameters repeatedly appear in failures, especially at CATECHOL, HR, and BP. ARTCO2 also contains locally questionable low-probability entries, though their statistical evidence is mixed."
         }
     ],
-    "overall_summary": "Across the provided paths, the clearest localized concern is on HYPOVOLEMIA\u2192LVEDVOLUME\u2192CVP, specifically failure-only activation of atypical CVP outcomes under LVEDVOLUME=HIGH. The other two paths remain uncertain because their activated parameters are either semantically plausible or heavily shared between failures and successes."
+    "overall_summary": "Across paths, the most recurrent failure-associated contributors lie in downstream hemodynamic response CPTs, especially CATECHOL, HR, CO, and BP. Ventilatory and gas-exchange paths also contain a few locally questionable low-probability entries, but their evidence is generally weaker or mixed."
 }

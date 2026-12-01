@@ -308,14 +308,17 @@ def update_cpd_from_counts(
 
     column_totals = expected_counts.sum(axis=0)
 
-    if np.any(column_totals == 0):
-        raise ValueError(
-            f"Zero expected count for at least one "
-            f"parent configuration in CPT "
-            f"{cpd.variable}."
-        )
+    # Start with the current CPT values
+    new_values = cpd.get_values().copy()
 
-    new_values = expected_counts / column_totals
+    # Identify parent configurations with positive expected counts
+    valid_columns = column_totals > 0
+
+    # Update only columns with positive expected counts
+    new_values[:, valid_columns] = (
+        expected_counts[:, valid_columns]
+        / column_totals[valid_columns]
+    )
 
     updated_cpd = TabularCPD(
         variable=cpd.variable,
@@ -865,6 +868,7 @@ for subset_id, subset_df in enumerate(
 # ==================================================
 # Final experiment summary
 # ==================================================
+
 print("\n" + "=" * 60)
 print("ALL BATCH EM SUBSETS FINISHED")
 print("=" * 60)

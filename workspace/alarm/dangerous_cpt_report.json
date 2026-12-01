@@ -1,62 +1,82 @@
 {
-    "reported_risk_level": "high_medium",
+    "reported_risk_level": "high",
     "dangerous_cpts": [
         {
-            "cpt": "CVP",
+            "cpt": "BP",
             "risk_level": "high",
-            "number_of_failure_scenarios": 55,
-            "main_problem": "The strongest localized evidence is at LVEDVOLUME=HIGH, where failure cases repeatedly activate atypical CVP outcomes that are absent from successes. This suggests the LVEDVOLUME\u2192CVP mapping may understate the expected high CVP signal under high filling volume.",
+            "number_of_failure_scenarios": 23,
+            "main_problem": "BP is the most repeatedly implicated target CPT across many suspicious paths, with several entries activated only in failures and never in successes. The strongest concern is that it preserves or elevates blood pressure too readily under hemodynamic conditions that may be producing incorrect final predictions.",
             "suspicious_parameters": [
                 {
                     "rank": 1,
-                    "parameter": "Column 2 \u2192 NORMAL",
-                    "failure_weight": 55,
+                    "parameter": "Column 7 \u2192 HIGH",
+                    "failure_weight": 23,
                     "success_weight": 0,
-                    "failure_to_success_ratio": 55.0,
-                    "argmax_probability": 0.08,
+                    "failure_to_success_ratio": 23.0,
+                    "argmax_probability": 0.75,
                     "recommended_adjustment": "decrease",
-                    "justification": "Given LVEDVOLUME=HIGH, CVP should usually be HIGH rather than NORMAL, and this parameter is activated only in failures. Reducing this probability would strengthen consistency of the filling-pressure signal without conflicting with observed successful behavior."
+                    "justification": "This parameter is the most recurrent failure-only BP entry and directly controls the final prediction. Reducing the tendency to output HIGH BP for CO=HIGH and TPR=NORMAL is well supported and likely to affect many observed failures."
                 },
                 {
                     "rank": 2,
-                    "parameter": "Column 2 \u2192 LOW",
+                    "parameter": "Column 2 \u2192 NORMAL",
+                    "failure_weight": 13,
+                    "success_weight": 0,
+                    "failure_to_success_ratio": 13.0,
+                    "argmax_probability": 0.6,
+                    "recommended_adjustment": "decrease",
+                    "justification": "For CO=LOW and TPR=HIGH, the model may be over-preserving pressure by favoring NORMAL BP. This entry is repeatedly failure-only across multiple suspicious cardiovascular paths and is semantically more questionable than most other candidates."
+                },
+                {
+                    "rank": 3,
+                    "parameter": "Column 5 \u2192 HIGH",
                     "failure_weight": 5,
                     "success_weight": 0,
                     "failure_to_success_ratio": 5.0,
-                    "argmax_probability": 0.01,
+                    "argmax_probability": 0.55,
                     "recommended_adjustment": "slightly_decrease",
-                    "justification": "LOW CVP under LVEDVOLUME=HIGH is physiologically discordant and appears only in failures, but the evidence is much weaker than for NORMAL. A small downward adjustment is more appropriate than a major change."
+                    "justification": "This entry is less strongly supported than the first two, but it also appears only in failures and may contribute to excessive pressure elevation under high TPR. A mild reduction is safer because the local physiology remains plausible."
                 }
             ]
         },
         {
-            "cpt": "BP",
-            "risk_level": "medium",
-            "number_of_failure_scenarios": 29,
-            "main_problem": "The BP column for CO=LOW and TPR=NORMAL is activated often in both failures and successes, so evidence is not cleanly localized. Still, this CPT sits at the endpoint of the hemodynamic path and modest refinement could help if low-output states are being translated too rigidly into low blood pressure.",
+            "cpt": "CATECHOL",
+            "risk_level": "high_medium",
+            "number_of_failure_scenarios": 7,
+            "main_problem": "CATECHOL is repeatedly implicated as a downstream response bottleneck on several suspicious respiratory and hemodynamic paths. Multiple entries appear to keep catecholamines normal in contexts where a stronger stress response may be expected, potentially muting HR/CO/BP propagation.",
             "suspicious_parameters": [
                 {
                     "rank": 1,
-                    "parameter": "Column 1 \u2192 LOW",
-                    "failure_weight": 29,
-                    "success_weight": 25,
-                    "failure_to_success_ratio": 1.16,
-                    "argmax_probability": 0.98,
-                    "recommended_adjustment": "slightly_decrease",
-                    "justification": "This parameter is nearly deterministic and may overcommit BP to LOW when CO is low but TPR is normal. Because it is also common in successes, only a slight decrease is justified."
+                    "parameter": "Column 29 \u2192 NORMAL",
+                    "failure_weight": 7,
+                    "success_weight": 0,
+                    "failure_to_success_ratio": 7.0,
+                    "argmax_probability": 0.7,
+                    "recommended_adjustment": "decrease",
+                    "justification": "This parameter recurs across many suspicious paths and is never seen in successes. Keeping catecholamines NORMAL under ARTCO2=NORMAL, INSUFFANESTH=FALSE, SAO2=NORMAL, TPR=HIGH may be too suppressive of downstream cardiovascular response."
                 },
                 {
                     "rank": 2,
-                    "parameter": "Column 1 \u2192 NORMAL",
-                    "failure_weight": 16,
-                    "success_weight": 14,
-                    "failure_to_success_ratio": 1.14,
-                    "argmax_probability": 0.01,
-                    "recommended_adjustment": "slightly_increase",
-                    "justification": "A small increase in NORMAL BP probability could soften an overly sharp mapping from low CO to low BP in borderline cases. The mixed failure/success evidence argues for only a conservative adjustment."
+                    "parameter": "Column 11 \u2192 NORMAL",
+                    "failure_weight": 5,
+                    "success_weight": 0,
+                    "failure_to_success_ratio": 5.0,
+                    "argmax_probability": 0.7,
+                    "recommended_adjustment": "decrease",
+                    "justification": "This entry also appears failure-only and may understate sympathetic activation under low oxygenation/high resistance conditions. Lowering NORMAL catecholamine probability here is structurally plausible and could improve propagation to HR and BP."
+                },
+                {
+                    "rank": 3,
+                    "parameter": "Column 35 \u2192 NORMAL",
+                    "failure_weight": 2,
+                    "success_weight": 0,
+                    "failure_to_success_ratio": 2.0,
+                    "argmax_probability": 0.99,
+                    "recommended_adjustment": "slightly_decrease",
+                    "justification": "Evidence is weaker, but the near-deterministic preference for NORMAL catecholamines may be overly rigid in a high-TPR context. Only a slight decrease is warranted because support is sparse."
                 }
             ]
         }
     ],
-    "overall_summary": "CVP is the only strongly supported refinement target, with clear failure-specific evidence localized to LVEDVOLUME=HIGH. A second CPT can be reasonably included only at medium confidence, and BP is the best-supported auxiliary candidate because it is downstream on the same hemodynamic pathway, though its evidence remains mixed."
+    "overall_summary": "The best-supported refinement search space is centered on BP and CATECHOL. BP has the strongest direct and repeated failure association, while CATECHOL is the most plausible upstream CPT whose own assignments may be muting downstream hemodynamic response across multiple suspicious paths."
 }

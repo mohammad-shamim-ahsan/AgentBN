@@ -1404,7 +1404,9 @@ def run_evaluation(bn_json, bn_number=None, temperature=0.3, dataset_file=None):
     if dataset_file is None:
         dataset_file = TRAIN_CSV
     
-    df = pd.read_csv(dataset_file)
+    df = pd.read_csv(dataset_file, dtype=str)
+    df.columns = df.columns.str.strip()
+    df["Scenario #"] = df["Scenario #"].astype(int)
     
     # --------------------------------------------------
     # Step 1: Build BN model
@@ -1425,7 +1427,7 @@ def run_evaluation(bn_json, bn_number=None, temperature=0.3, dataset_file=None):
     )
 
     with open(ORACLE_FILE, "w") as f:
-        json.dump(list(relevant_nodes), f, indent=2)
+        json.dump(list(path_nodes), f, indent=2)
 
     # --------------------------------------------------
     # Step 2: Run BN inference

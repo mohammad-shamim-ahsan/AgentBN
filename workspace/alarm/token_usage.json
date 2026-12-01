@@ -1,7 +1,7 @@
 {
   "model": "gpt-5.4",
-  "api_calls": 71,
-  "input_tokens": 859482,
-  "output_tokens": 65855,
-  "total_tokens": 925337
+  "api_calls": 10,
+  "input_tokens": 126924,
+  "output_tokens": 57042,
+  "total_tokens": 183966
 }

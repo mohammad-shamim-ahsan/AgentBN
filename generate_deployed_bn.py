@@ -8,14 +8,14 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from config.settings import BENCHMARK, TARGET_NODE, MIN_CONFIDENCE, MIN_MARGIN
+from config.settings import *
 from utils.pgmpy_tool import build_model, run_inference
 
 K = 2
 SENSITIVITY_FRACTION = 0.25
 ACCURACY_THRESHOLD = 0.80
-DIRICHLET_CONCENTRATION = 50
-MAX_PARAMETER_CHANGE = 0.20
+DIRICHLET_CONCENTRATION = 10
+MAX_PARAMETER_CHANGE = 0.30
 PRESERVE_DOMINANT_STATE = True
 MAX_ATTEMPTS = 1000
 RANDOM_SEED = 42
@@ -112,10 +112,10 @@ def combination_rounds(eligible, k, rng):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--gt', type=Path, default=DATA_DIR / 'BN_gt.json')
-    parser.add_argument('--output', type=Path, default=DATA_DIR / 'flawed_BN_generated.json')
+    parser.add_argument('--gt', type=Path, default=GROUND_TRUTH_BN_FILE)
+    parser.add_argument('--output', type=Path, default=FLAWED_BN_FILE)
     parser.add_argument('--k', type=int, default=K)
-    parser.add_argument('--scenarios', type=Path, default=DATA_DIR / 'combined_train_scenarios.csv')
+    parser.add_argument('--scenarios', type=Path, default=GENERATION_CSV)
     parser.add_argument('--mode', choices=['random', 'high', 'medium', 'low', 'exclude_top_k', 'high_exclude_top_k'], default='random')
     parser.add_argument('--ranking', type=Path, default=DATA_DIR / 'flawed_BN_generated.importance.csv')
     parser.add_argument('--recompute-ranking', action='store_true')

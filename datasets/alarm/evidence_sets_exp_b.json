@@ -1,0 +1,377 @@
+{
+  "benchmark": "alarm",
+  "target_node": "BP",
+  "random_seed": 42,
+  "num_evidence_nodes": 7,
+  "num_evidence_sets": 5,
+  "min_scenarios": 100,
+  "min_target_state_fraction": 0.6666666666666666,
+  "min_target_states": 2,
+  "filtering": "ground_truth_and_original_deployed_bn_success",
+  "max_attempts": 500,
+  "total_attempts": 16,
+  "evidence_sets": [
+    {
+      "set_id": 1,
+      "attempt": 2,
+      "evidence_nodes": [
+        "ANAPHYLAXIS",
+        "CATECHOL",
+        "DISCONNECT",
+        "ERRCAUTER",
+        "PVSAT",
+        "TPR",
+        "VENTMACH"
+      ],
+      "csv_file": "combined_test_scenarios_exp_b_1.csv",
+      "num_unique_scenarios": 814,
+      "num_scenarios": 185,
+      "gt_accuracy": 0.3464373464373464,
+      "deployed_accuracy": 0.22727272727272727,
+      "num_gt_successful_scenarios": 282,
+      "num_deployed_successful_scenarios": 185,
+      "initial_isr": 1.0,
+      "target_distribution": {
+        "LOW": 135,
+        "HIGH": 50
+      }
+    },
+    {
+      "set_id": 2,
+      "attempt": 7,
+      "evidence_nodes": [
+        "CATECHOL",
+        "ERRLOWOUTPUT",
+        "HRBP",
+        "INSUFFANESTH",
+        "MINVOLSET",
+        "SHUNT",
+        "VENTALV"
+      ],
+      "csv_file": "combined_test_scenarios_exp_b_2.csv",
+      "num_unique_scenarios": 1149,
+      "num_scenarios": 119,
+      "gt_accuracy": 0.11923411662315056,
+      "deployed_accuracy": 0.17928633594429938,
+      "num_gt_successful_scenarios": 137,
+      "num_deployed_successful_scenarios": 206,
+      "initial_isr": 1.0,
+      "target_distribution": {
+        "LOW": 85,
+        "HIGH": 34
+      }
+    },
+    {
+      "set_id": 3,
+      "attempt": 12,
+      "evidence_nodes": [
+        "ARTCO2",
+        "CO",
+        "HRSAT",
+        "INTUBATION",
+        "LVFAILURE",
+        "PULMEMBOLUS",
+        "VENTMACH"
+      ],
+      "csv_file": "combined_test_scenarios_exp_b_3.csv",
+      "num_unique_scenarios": 1618,
+      "num_scenarios": 304,
+      "gt_accuracy": 0.18788627935723115,
+      "deployed_accuracy": 0.18788627935723115,
+      "num_gt_successful_scenarios": 304,
+      "num_deployed_successful_scenarios": 304,
+      "initial_isr": 1.0,
+      "target_distribution": {
+        "LOW": 198,
+        "HIGH": 106
+      }
+    },
+    {
+      "set_id": 4,
+      "attempt": 14,
+      "evidence_nodes": [
+        "CVP",
+        "EXPCO2",
+        "HREKG",
+        "LVFAILURE",
+        "PRESS",
+        "SHUNT",
+        "TPR"
+      ],
+      "csv_file": "combined_test_scenarios_exp_b_4.csv",
+      "num_unique_scenarios": 2716,
+      "num_scenarios": 635,
+      "gt_accuracy": 0.36156111929307805,
+      "deployed_accuracy": 0.23379970544919,
+      "num_gt_successful_scenarios": 982,
+      "num_deployed_successful_scenarios": 635,
+      "initial_isr": 1.0,
+      "target_distribution": {
+        "LOW": 530,
+        "HIGH": 105
+      }
+    },
+    {
+      "set_id": 5,
+      "attempt": 16,
+      "evidence_nodes": [
+        "CO",
+        "DISCONNECT",
+        "EXPCO2",
+        "PVSAT",
+        "TPR",
+        "VENTALV",
+        "VENTLUNG"
+      ],
+      "csv_file": "combined_test_scenarios_exp_b_5.csv",
+      "num_unique_scenarios": 2378,
+      "num_scenarios": 1101,
+      "gt_accuracy": 0.46299411269974766,
+      "deployed_accuracy": 0.46299411269974766,
+      "num_gt_successful_scenarios": 1101,
+      "num_deployed_successful_scenarios": 1101,
+      "initial_isr": 1.0,
+      "target_distribution": {
+        "LOW": 539,
+        "HIGH": 310,
+        "NORMAL": 252
+      }
+    }
+  ],
+  "rejected_evidence_sets": [
+    {
+      "attempt": 1,
+      "evidence_nodes": [
+        "ARTCO2",
+        "CVP",
+        "ERRLOWOUTPUT",
+        "HRSAT",
+        "HYPOVOLEMIA",
+        "INTUBATION",
+        "PAP"
+      ],
+      "num_unique_scenarios": 1758,
+      "num_scenarios": 254,
+      "gt_accuracy": 0.14448236632536973,
+      "deployed_accuracy": 0.16723549488054607,
+      "num_gt_successful_scenarios": 254,
+      "num_deployed_successful_scenarios": 294,
+      "observed_target_states": [
+        "LOW"
+      ],
+      "rejection_reason": "insufficient_target_state_diversity"
+    },
+    {
+      "attempt": 3,
+      "evidence_nodes": [
+        "ARTCO2",
+        "HRBP",
+        "HREKG",
+        "HRSAT",
+        "LVFAILURE",
+        "MINVOLSET",
+        "VENTALV"
+      ],
+      "num_unique_scenarios": 2278,
+      "num_scenarios": 240,
+      "gt_accuracy": 0.11281826163301141,
+      "deployed_accuracy": 0.1611062335381914,
+      "num_gt_successful_scenarios": 257,
+      "num_deployed_successful_scenarios": 367,
+      "observed_target_states": [
+        "LOW"
+      ],
+      "rejection_reason": "insufficient_target_state_diversity"
+    },
+    {
+      "attempt": 4,
+      "evidence_nodes": [
+        "HRSAT",
+        "INTUBATION",
+        "PRESS",
+        "PULMEMBOLUS",
+        "PVSAT",
+        "SAO2",
+        "VENTMACH"
+      ],
+      "num_unique_scenarios": 2137,
+      "num_scenarios": 0,
+      "gt_accuracy": 0.0,
+      "deployed_accuracy": 0.09124941506785213,
+      "num_gt_successful_scenarios": 0,
+      "num_deployed_successful_scenarios": 195
+    },
+    {
+      "attempt": 5,
+      "evidence_nodes": [
+        "ANAPHYLAXIS",
+        "CVP",
+        "ERRCAUTER",
+        "HISTORY",
+        "INTUBATION",
+        "MINVOL",
+        "PVSAT"
+      ],
+      "num_unique_scenarios": 1033,
+      "num_scenarios": 200,
+      "gt_accuracy": 0.1936108422071636,
+      "deployed_accuracy": 0.23039690222652467,
+      "num_gt_successful_scenarios": 200,
+      "num_deployed_successful_scenarios": 238,
+      "observed_target_states": [
+        "LOW"
+      ],
+      "rejection_reason": "insufficient_target_state_diversity"
+    },
+    {
+      "attempt": 6,
+      "evidence_nodes": [
+        "DISCONNECT",
+        "ERRCAUTER",
+        "HR",
+        "MINVOL",
+        "PCWP",
+        "PVSAT",
+        "VENTMACH"
+      ],
+      "num_unique_scenarios": 2779,
+      "num_scenarios": 272,
+      "gt_accuracy": 0.10723281756027347,
+      "deployed_accuracy": 0.14537603454480028,
+      "num_gt_successful_scenarios": 298,
+      "num_deployed_successful_scenarios": 404,
+      "observed_target_states": [
+        "LOW"
+      ],
+      "rejection_reason": "insufficient_target_state_diversity"
+    },
+    {
+      "attempt": 8,
+      "evidence_nodes": [
+        "ARTCO2",
+        "CVP",
+        "DISCONNECT",
+        "HRBP",
+        "KINKEDTUBE",
+        "MINVOL",
+        "PAP"
+      ],
+      "num_unique_scenarios": 2177,
+      "num_scenarios": 188,
+      "gt_accuracy": 0.09646302250803858,
+      "deployed_accuracy": 0.13458888378502526,
+      "num_gt_successful_scenarios": 210,
+      "num_deployed_successful_scenarios": 293,
+      "observed_target_states": [
+        "LOW"
+      ],
+      "rejection_reason": "insufficient_target_state_diversity"
+    },
+    {
+      "attempt": 9,
+      "evidence_nodes": [
+        "DISCONNECT",
+        "ERRCAUTER",
+        "EXPCO2",
+        "HRBP",
+        "HRSAT",
+        "KINKEDTUBE",
+        "VENTTUBE"
+      ],
+      "num_unique_scenarios": 1563,
+      "num_scenarios": 38,
+      "gt_accuracy": 0.028790786948176585,
+      "deployed_accuracy": 0.04990403071017274,
+      "num_gt_successful_scenarios": 45,
+      "num_deployed_successful_scenarios": 78
+    },
+    {
+      "attempt": 10,
+      "evidence_nodes": [
+        "ERRCAUTER",
+        "HISTORY",
+        "MINVOL",
+        "MINVOLSET",
+        "PAP",
+        "SHUNT",
+        "VENTMACH"
+      ],
+      "num_unique_scenarios": 1558,
+      "num_scenarios": 217,
+      "gt_accuracy": 0.1392811296534018,
+      "deployed_accuracy": 0.1392811296534018,
+      "num_gt_successful_scenarios": 217,
+      "num_deployed_successful_scenarios": 217,
+      "observed_target_states": [
+        "LOW"
+      ],
+      "rejection_reason": "insufficient_target_state_diversity"
+    },
+    {
+      "attempt": 11,
+      "evidence_nodes": [
+        "CVP",
+        "HISTORY",
+        "HRBP",
+        "HRSAT",
+        "HYPOVOLEMIA",
+        "INTUBATION",
+        "VENTLUNG"
+      ],
+      "num_unique_scenarios": 2055,
+      "num_scenarios": 335,
+      "gt_accuracy": 0.17323600973236009,
+      "deployed_accuracy": 0.17469586374695864,
+      "num_gt_successful_scenarios": 356,
+      "num_deployed_successful_scenarios": 359,
+      "observed_target_states": [
+        "LOW"
+      ],
+      "rejection_reason": "insufficient_target_state_diversity"
+    },
+    {
+      "attempt": 13,
+      "evidence_nodes": [
+        "CVP",
+        "HREKG",
+        "INTUBATION",
+        "KINKEDTUBE",
+        "LVFAILURE",
+        "PRESS",
+        "SHUNT"
+      ],
+      "num_unique_scenarios": 1316,
+      "num_scenarios": 141,
+      "gt_accuracy": 0.12917933130699089,
+      "deployed_accuracy": 0.15121580547112462,
+      "num_gt_successful_scenarios": 170,
+      "num_deployed_successful_scenarios": 199,
+      "observed_target_states": [
+        "LOW"
+      ],
+      "rejection_reason": "insufficient_target_state_diversity"
+    },
+    {
+      "attempt": 15,
+      "evidence_nodes": [
+        "ERRLOWOUTPUT",
+        "EXPCO2",
+        "HR",
+        "HYPOVOLEMIA",
+        "INSUFFANESTH",
+        "PRESS",
+        "PVSAT"
+      ],
+      "num_unique_scenarios": 1924,
+      "num_scenarios": 210,
+      "gt_accuracy": 0.12214137214137215,
+      "deployed_accuracy": 0.13617463617463618,
+      "num_gt_successful_scenarios": 235,
+      "num_deployed_successful_scenarios": 262,
+      "observed_target_states": [
+        "LOW"
+      ],
+      "rejection_reason": "insufficient_target_state_diversity"
+    }
+  ]
+}
